@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Terraform / OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+.terraform.lock.hcl
+
+# Kubernetes and local runtime
+.kube/
+kind-config.local.yaml
+
+# Build and test output
+dist/
+build/
+*.egg-info/
+coverage.xml
+reports/
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
