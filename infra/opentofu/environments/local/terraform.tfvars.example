@@ -1,0 +1,22 @@
+network = {
+  name                  = "local-development"
+  address_space         = "10.40.0.0/16"
+  public_subnet_cidrs   = ["10.40.1.0/24"]
+  private_subnet_cidrs  = ["10.40.11.0/24", "10.40.12.0/24"]
+  public_ingress_cidrs  = []
+}
+
+identity = {
+  principal_id      = "local-platform-operator"
+  allowed_actions   = ["documents:read", "documents:write"]
+  resources         = ["dataset:bronze", "dataset:silver"]
+  privileged        = false
+  approval_required = true
+}
+
+storage = {
+  name                          = "enterprise-data-local"
+  data_classification           = "confidential"
+  retention_days                = 365
+  customer_managed_key_required = false
+}
