@@ -16,7 +16,10 @@ The environments/local root composes all three modules without cloud credentials
 See environments/local/terraform.tfvars.example for sample inputs.
 
 ## Validation boundary
-CIDR syntax and exact public/private duplicates are checked. Arbitrary CIDR overlaps and subnet containment still require additional validation.
+The network module validates IPv4 CIDR syntax, subnet containment within
+the parent address space, and overlap across public and private subnet ranges.
+These are configuration-contract checks; they do not prove cloud-provider
+network enforcement.
 
 ## Module interfaces and defaults
 
