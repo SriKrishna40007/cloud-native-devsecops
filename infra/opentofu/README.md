@@ -71,3 +71,9 @@ positive retention, and customer-managed-key requirement for restricted data.
 4. Do not interpret a successful plan as proof of provider enforcement.
 5. Do not claim cloud deployment or production security without
    provider-specific implementation and evidence.
+
+## Reproducible A04 validation
+
+From the repository root, run `bash scripts/validate_iac.sh`.
+The runner checks OpenTofu formatting, local initialization and validation, an example plan, module positive and negative tests, regression tests, Ruff lint and formatting, and Git whitespace.
+It does not apply the plan, provision cloud resources, or require cloud credentials.
