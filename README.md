@@ -97,3 +97,16 @@ of every variable-dependent configuration.
 
 The insecure SSH fixture is for regression testing only and must never
 be applied or deployed.
+
+## A06 — Drift Detection and Remediation
+
+A06 implements local configuration-drift detection, security-impact
+classification, recommendation-only remediation planning, explicit
+approval and simulated recovery verification.
+
+The workflow uses OpenTofu planned values and controlled local snapshot
+fixtures. It does not inspect or modify live cloud infrastructure,
+execute `tofu apply`, or perform real provider remediation.
+
+See [A06 Drift Detection and Remediation](docs/A06-DRIFT-DETECTION-AND-RECOVERY.md)
+for architecture, CLI usage, evidence and security boundaries.
