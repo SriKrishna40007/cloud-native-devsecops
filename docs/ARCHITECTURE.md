@@ -78,3 +78,32 @@ without verifying resource availability.
 The approved programme architecture baseline and decision register in
 `master-control` remain authoritative. Changes require a documented,
 justified decision before implementation.
+
+## 9. Infrastructure scanning and plan risk analysis
+
+A05 introduces two complementary security-analysis capabilities:
+
+- Trivy scans infrastructure-as-code source and produces structured
+  misconfiguration findings.
+- The Python plan analyzer inspects OpenTofu plan JSON for destructive
+  changes, privilege expansion, public network ingress, public storage
+  and disabled storage encryption.
+
+The scanner invokes Trivy as a subprocess without shell evaluation.
+The plan analyzer treats plan content as JSON data and does not execute it.
+
+The consolidated validation entry point is
+`scripts/validate_a05.sh`. It performs local infrastructure validation,
+plan analysis, automated tests, Python lint and format checks, and
+baseline and deliberately insecure fixture scans.
+
+The insecure fixture is intended only for regression testing. It must
+not be applied or deployed.
+
+Trivy evaluation can be incomplete when Terraform variable values are
+unavailable. Such warnings must be retained in validation evidence.
+A clean scan result must not be represented as complete evaluation when
+variable-dependent configuration was not fully resolved.
+
+All A05 validation is local. It does not provision cloud resources or
+demonstrate cloud-provider enforcement.

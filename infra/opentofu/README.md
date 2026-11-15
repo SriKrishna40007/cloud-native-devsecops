@@ -77,3 +77,38 @@ positive retention, and customer-managed-key requirement for restricted data.
 From the repository root, run `bash scripts/validate_iac.sh`.
 The runner checks OpenTofu formatting, local initialization and validation, an example plan, module positive and negative tests, regression tests, Ruff lint and formatting, and Git whitespace.
 It does not apply the plan, provision cloud resources, or require cloud credentials.
+
+## A05 — Security scanning and plan risk analysis
+
+Run Trivy IaC scanning from the repository root:
+
+    bash scripts/scan_iac.sh
+
+The default JSON report is written under
+`artifacts/a05-validation/`. An alternate output path can be supplied
+as the first argument.
+
+Analyze an existing OpenTofu plan JSON:
+
+    python scripts/analyze_plan.py --plan artifacts/a05-validation/local-plan.json
+
+Use a severity threshold to return a non-zero status when findings meet
+or exceed the selected severity:
+
+    python scripts/analyze_plan.py --plan artifacts/a05-validation/local-plan.json --fail-on HIGH
+
+Run the complete A05 validation:
+
+    bash scripts/validate_a05.sh
+
+The insecure fixture at
+`tests/fixtures/a05/iac/insecure_security_group.tf` exists only for
+regression testing. Never apply or deploy it.
+
+Trivy previously warned that identity, network and storage variable
+values were unavailable when evaluating the local root module. A clean
+baseline result is not proof that every variable-dependent configuration
+was evaluated.
+
+These tools perform local analysis only. They do not apply infrastructure,
+provision cloud resources or demonstrate provider enforcement.

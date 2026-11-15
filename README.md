@@ -65,3 +65,35 @@ principles.
 The sibling `master-control` repository contains the authoritative
 programme checklist, architecture baseline, decisions, progress dashboard,
 engineering standards and release tracker.
+
+## A05 — IaC Security Scanning and Plan Risk Analysis
+
+A05 provides local infrastructure security analysis using Trivy and a
+Python-based OpenTofu plan analyzer.
+
+Capabilities:
+- Normalize Trivy misconfiguration findings into structured records.
+- Report rule IDs, severity, resource, target, source lines and remediation.
+- Detect destructive infrastructure changes.
+- Identify wildcard IAM permissions and broad privileged roles.
+- Detect public network ingress, public storage and disabled encryption.
+- Generate machine-readable JSON risk reports.
+- Test security findings against deliberately insecure fixtures.
+
+Run the complete A05 validation:
+
+    bash scripts/validate_a05.sh
+
+The runner performs local validation only. It does not execute
+`tofu apply` or provision cloud resources.
+
+Evidence is retained in timestamped directories under
+`artifacts/a05-validation/`.
+
+Known limitation: Trivy reported that identity, network and storage
+variable values were unavailable when evaluating the local root module.
+The clean baseline result must not be interpreted as complete evaluation
+of every variable-dependent configuration.
+
+The insecure SSH fixture is for regression testing only and must never
+be applied or deployed.
