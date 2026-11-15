@@ -3,9 +3,16 @@ import json
 import pytest
 
 from devsecops.plan_analyzer import (
+    RiskFinding,
     analyze_plan_data,
+    analyze_security_patterns,
     findings_as_dicts,
     load_plan,
+)
+from devsecops.security_patterns import (
+    IdentityGrant,
+    NetworkRule,
+    StoragePolicy,
 )
 
 
@@ -176,3 +183,86 @@ def test_rejects_malformed_resource_change(change, message):
 
     with pytest.raises(ValueError, match=message):
         analyze_plan_data(plan)
+
+
+def test_analyze_security_patterns_uses_standard_finding_contract():
+    findings = analyze_security_patterns(
+        identity_grants=[
+            IdentityGrant(
+                principal="service-orders",
+                actions=("*",),
+                resources=("bucket/orders",),
+            )
+        ],
+        network_rules=[
+            NetworkRule(
+                name="orders-ingress",
+                direction="ingress",
+                source_zone="internet",
+                destination_zone="application",
+                source_ranges=("0.0.0.0/0",),
+                destination_ports=(443,),
+            )
+        ],
+        storage_policies=[
+            StoragePolicy(
+                name="orders-storage",
+                public_access=True,
+                encryption_at_rest=False,
+                identity_principals=(),
+                allowed_actions=("*",),
+                audit_logging=False,
+                retention_days=0,
+            )
+        ],
+    )
+
+    assert findings
+    assert all(isinstance(finding, RiskFinding) for finding in findings)
+
+    categories = {finding.category for finding in findings}
+    assert "wildcard-actions" in categories
+    assert "unrestricted-public-ingress" in categories
+    assert "public-storage" in categories
+    assert "encryption-disabled" in categories
+    assert "storage-audit-disabled" in categories
+    assert "invalid-retention" in categories
+
+    serialized = findings_as_dicts(findings)
+    assert len(serialized) == len(findings)
+    assert all("resource_type" in finding for finding in serialized)
+
+
+def test_analyze_security_patterns_accepts_secure_configurations():
+    findings = analyze_security_patterns(
+        identity_grants=[
+            IdentityGrant(
+                principal="service-orders",
+                actions=("read",),
+                resources=("bucket/orders",),
+            )
+        ],
+        network_rules=[
+            NetworkRule(
+                name="internal-orders",
+                direction="ingress",
+                source_zone="private-network",
+                destination_zone="application",
+                source_ranges=("10.20.0.0/16",),
+                destination_ports=(443,),
+            )
+        ],
+        storage_policies=[
+            StoragePolicy(
+                name="orders-storage",
+                public_access=False,
+                encryption_at_rest=True,
+                identity_principals=("service-orders",),
+                allowed_actions=("read", "write"),
+                audit_logging=True,
+                retention_days=90,
+            )
+        ],
+    )
+
+    assert findings == []

@@ -1,9 +1,20 @@
 """Safely inspect OpenTofu plan JSON for high-risk infrastructure changes."""
 
 import json
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
+
+from .security_patterns import (
+    IdentityGrant,
+    NetworkRule,
+    PatternFinding,
+    StoragePolicy,
+    evaluate_identity_grant,
+    evaluate_network_rule,
+    evaluate_storage_policy,
+)
 
 MAX_PLAN_BYTES = 50 * 1024 * 1024
 SUPPORTED_FORMAT_MAJOR = 1
@@ -299,3 +310,63 @@ def load_plan(path: str | Path) -> dict[str, Any]:
 def findings_as_dicts(findings: list[RiskFinding]) -> list[dict[str, Any]]:
     """Convert findings into JSON-serializable dictionaries."""
     return [asdict(finding) for finding in findings]
+
+
+def _adapt_pattern_findings(
+    resource_type: str,
+    findings: Iterable[PatternFinding],
+) -> list[RiskFinding]:
+    """Convert normalized security findings to the established analyzer contract."""
+    return [
+        RiskFinding(
+            resource=finding.subject,
+            resource_type=resource_type,
+            actions=(),
+            severity=finding.severity,
+            category=finding.category,
+            title=finding.category.replace("-", " ").title(),
+            detail=finding.detail,
+            remediation=finding.remediation,
+        )
+        for finding in findings
+    ]
+
+
+def analyze_security_patterns(
+    *,
+    identity_grants: Iterable[IdentityGrant] = (),
+    network_rules: Iterable[NetworkRule] = (),
+    storage_policies: Iterable[StoragePolicy] = (),
+) -> list[RiskFinding]:
+    """Evaluate cloud-neutral patterns using the standard RiskFinding contract.
+
+    This explicit normalized-input path is intentionally separate from
+    provider-specific OpenTofu plan decoding in analyze_plan_data().
+    """
+    findings: list[RiskFinding] = []
+
+    for grant in identity_grants:
+        findings.extend(
+            _adapt_pattern_findings(
+                "identity-grant",
+                evaluate_identity_grant(grant),
+            )
+        )
+
+    for rule in network_rules:
+        findings.extend(
+            _adapt_pattern_findings(
+                "network-rule",
+                evaluate_network_rule(rule),
+            )
+        )
+
+    for policy in storage_policies:
+        findings.extend(
+            _adapt_pattern_findings(
+                "storage-policy",
+                evaluate_storage_policy(policy),
+            )
+        )
+
+    return findings
