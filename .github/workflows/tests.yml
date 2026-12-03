@@ -11,6 +11,10 @@ permissions:
 jobs:
   tests:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -21,20 +25,9 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements.lock
+
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@v1
-      - name: Add OpenTofu to PATH
-        shell: pwsh
-        run: |
-          if (-not $env:TOFU_CLI_PATH) {
-            throw "TOFU_CLI_PATH was not provided by setup-opentofu."
-          }
-          $tofuExe = Join-Path $env:TOFU_CLI_PATH "tofu.exe"
-          if (-not (Test-Path $tofuExe)) {
-            throw "OpenTofu executable not found at $tofuExe"
-          }
-          Add-Content -Path $env:GITHUB_PATH -Value $env:TOFU_CLI_PATH
-          & $tofuExe version
 
       - name: Install hash-locked dependencies
         run: python -m pip install --require-hashes -r requirements.lock
