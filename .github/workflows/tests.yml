@@ -23,6 +23,18 @@ jobs:
           cache-dependency-path: requirements.lock
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@v1
+      - name: Add OpenTofu to PATH
+        shell: pwsh
+        run: |
+          if (-not $env:TOFU_CLI_PATH) {
+            throw "TOFU_CLI_PATH was not provided by setup-opentofu."
+          }
+          $tofuExe = Join-Path $env:TOFU_CLI_PATH "tofu.exe"
+          if (-not (Test-Path $tofuExe)) {
+            throw "OpenTofu executable not found at $tofuExe"
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value $env:TOFU_CLI_PATH
+          & $tofuExe version
 
       - name: Install hash-locked dependencies
         run: python -m pip install --require-hashes -r requirements.lock
