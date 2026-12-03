@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devsecops-a15-egress-sink
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: a15-egress-sink
+  namespace: devsecops-a15-egress-sink
+  labels:
+    app: a15-egress-sink
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: sink
+      image: career-projects/devsecops:a13-alpine-hardened
+      imagePullPolicy: Never
+      command:
+        - python
+        - -c
+        - "from http.server import HTTPServer,SimpleHTTPRequestHandler; HTTPServer(('0.0.0.0',8080),SimpleHTTPRequestHandler).serve_forever()"
+      ports:
+        - containerPort: 8080
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]

@@ -102,8 +102,10 @@ def run_trivy_scan(
 
     command.append(str(target_path))
 
+    # The executable is operator-configured; argv is constructed here, paths
+    # are passed as individual arguments, and shell interpretation is disabled.
     try:
-        completed = subprocess.run(
+        completed = subprocess.run(  # noqa: S603
             command,
             capture_output=True,
             text=True,

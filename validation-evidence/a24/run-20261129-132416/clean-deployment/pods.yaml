@@ -1,0 +1,377 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      cni.projectcalico.org/containerID: 48e8e4fd8a74e265b3013ea9203ede8bfb9942288700d2777338aaab983a3f4b
+      cni.projectcalico.org/podIP: 10.240.48.63/32
+      cni.projectcalico.org/podIPs: 10.240.48.63/32
+    creationTimestamp: "2026-11-29T08:00:56Z"
+    generateName: a24-gitops-workload-75c94ffff9-
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: a24-repro-check
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: a24-gitops-workload
+      app.kubernetes.io/version: 1.0.0
+      helm.sh/chart: a24-gitops-workload-1.0.0
+      pod-template-hash: 75c94ffff9
+      security.devsecops/milestone: A24
+    name: a24-gitops-workload-75c94ffff9-d8qf9
+    namespace: devsecops-a24-repro-check
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: a24-gitops-workload-75c94ffff9
+      uid: 39d7f66b-5ee7-43e9-a428-6ba353ad2428
+    resourceVersion: "64636"
+    uid: 2dd6792a-9ff5-430e-8762-49756cafc9ee
+  spec:
+    automountServiceAccountToken: false
+    containers:
+    - command:
+      - python
+      - /opt/a24/app.py
+      env:
+      - name: A24_APP_VERSION
+        value: 1.0.0
+      - name: A24_FAIL_MODE
+        value: none
+      image: career-projects/devsecops:a13-alpine-hardened
+      imagePullPolicy: Never
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: workload
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /readyz
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 2
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 500m
+          memory: 128Mi
+        requests:
+          cpu: 100m
+          memory: 64Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /opt/a24
+        name: application
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: a15-security-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      runAsGroup: 10001
+      runAsNonRoot: true
+      runAsUser: 10001
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 15
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 292
+        name: a24-gitops-workload-config
+      name: application
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:00:58Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:00:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:01:04Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:01:04Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:00:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 64Mi
+      containerID: containerd://5d7c1fdf628932ebf2686b43ab9a3a1406fdae8d934c4a3de4852ad1bc36284b
+      image: docker.io/career-projects/devsecops:a13-alpine-hardened
+      imageID: docker.io/library/import-2026-11-28@sha256:f773635d589233263a4d78d3ed276f508a688cb878ae92b06485230b1a6bd1cd
+      lastState: {}
+      name: workload
+      ready: true
+      resources:
+        limits:
+          cpu: 500m
+          memory: 128Mi
+        requests:
+          cpu: 100m
+          memory: 64Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-11-29T08:00:58Z"
+      user:
+        linux:
+          gid: 10001
+          supplementalGroups:
+          - 10001
+          uid: 10001
+      volumeMounts:
+      - mountPath: /opt/a24
+        name: application
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.22.0.2
+    hostIPs:
+    - ip: 172.22.0.2
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.240.48.63
+    podIPs:
+    - ip: 10.240.48.63
+    qosClass: Burstable
+    startTime: "2026-11-29T08:00:56Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      cni.projectcalico.org/containerID: 28437bff041aae34bd10d4b82d6fa40c2d35d28702f6181654ef0f434489949b
+      cni.projectcalico.org/podIP: 10.240.48.8/32
+      cni.projectcalico.org/podIPs: 10.240.48.8/32
+    creationTimestamp: "2026-11-29T08:00:56Z"
+    generateName: a24-gitops-workload-75c94ffff9-
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: a24-repro-check
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: a24-gitops-workload
+      app.kubernetes.io/version: 1.0.0
+      helm.sh/chart: a24-gitops-workload-1.0.0
+      pod-template-hash: 75c94ffff9
+      security.devsecops/milestone: A24
+    name: a24-gitops-workload-75c94ffff9-v9hrf
+    namespace: devsecops-a24-repro-check
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: a24-gitops-workload-75c94ffff9
+      uid: 39d7f66b-5ee7-43e9-a428-6ba353ad2428
+    resourceVersion: "64640"
+    uid: 89afe2b3-757d-4199-a439-61199f3818ab
+  spec:
+    automountServiceAccountToken: false
+    containers:
+    - command:
+      - python
+      - /opt/a24/app.py
+      env:
+      - name: A24_APP_VERSION
+        value: 1.0.0
+      - name: A24_FAIL_MODE
+        value: none
+      image: career-projects/devsecops:a13-alpine-hardened
+      imagePullPolicy: Never
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: workload
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /readyz
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 2
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 500m
+          memory: 128Mi
+        requests:
+          cpu: 100m
+          memory: 64Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /opt/a24
+        name: application
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: a15-security-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      runAsGroup: 10001
+      runAsNonRoot: true
+      runAsUser: 10001
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 15
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 292
+        name: a24-gitops-workload-config
+      name: application
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:00:58Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:00:57Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:01:04Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:01:04Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-29T08:00:56Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 64Mi
+      containerID: containerd://a4dd77f933c4802a24a8a574fd54f3076e9cb2a82d01c0d9f272e9a13f18dbc3
+      image: docker.io/career-projects/devsecops:a13-alpine-hardened
+      imageID: docker.io/library/import-2026-11-28@sha256:f773635d589233263a4d78d3ed276f508a688cb878ae92b06485230b1a6bd1cd
+      lastState: {}
+      name: workload
+      ready: true
+      resources:
+        limits:
+          cpu: 500m
+          memory: 128Mi
+        requests:
+          cpu: 100m
+          memory: 64Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-11-29T08:00:58Z"
+      user:
+        linux:
+          gid: 10001
+          supplementalGroups:
+          - 10001
+          uid: 10001
+      volumeMounts:
+      - mountPath: /opt/a24
+        name: application
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.22.0.2
+    hostIPs:
+    - ip: 172.22.0.2
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.240.48.8
+    podIPs:
+    - ip: 10.240.48.8
+    qosClass: Burstable
+    startTime: "2026-11-29T08:00:57Z"
+kind: List
+metadata:
+  resourceVersion: ""

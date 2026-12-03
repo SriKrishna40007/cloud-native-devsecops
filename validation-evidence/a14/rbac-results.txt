@@ -1,0 +1,13 @@
+system:serviceaccount:devsecops-a14-observer:a14-observer get pods namespace=devsecops-a14-app expected=yes actual=yes
+system:serviceaccount:devsecops-a14-observer:a14-observer list pods namespace=devsecops-a14-app expected=yes actual=yes
+system:serviceaccount:devsecops-a14-observer:a14-observer get services namespace=devsecops-a14-app expected=yes actual=yes
+system:serviceaccount:devsecops-a14-observer:a14-observer list namespaces namespace= expected=yes actual=yes
+system:serviceaccount:devsecops-a14-observer:a14-observer get pods namespace=devsecops-a14-observer expected=no actual=no
+system:serviceaccount:devsecops-a14-observer:a14-observer get secrets namespace=devsecops-a14-app expected=no actual=no
+system:serviceaccount:devsecops-a14-observer:a14-observer list secrets namespace=devsecops-a14-app expected=no actual=no
+system:serviceaccount:devsecops-a14-observer:a14-observer create pods namespace=devsecops-a14-app expected=no actual=no
+system:serviceaccount:devsecops-a14-observer:a14-observer delete pods namespace=devsecops-a14-app expected=no actual=no
+system:serviceaccount:devsecops-a14-observer:a14-observer get nodes namespace= expected=no actual=no
+system:serviceaccount:devsecops-a14-app:a14-workload get pods namespace=devsecops-a14-app expected=no actual=no
+system:serviceaccount:devsecops-a14-app:a14-workload get secrets namespace=devsecops-a14-app expected=no actual=no
+system:serviceaccount:devsecops-a14-app:a14-workload create pods namespace=devsecops-a14-app expected=no actual=no

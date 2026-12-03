@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a16-probe-workload
+  namespace: devsecops-a16-autoscaling
+  labels:
+    app.kubernetes.io/name: a16-probe-workload
+    app.kubernetes.io/part-of: cloud-native-devsecops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: a16-probe-workload
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: a16-probe-workload
+        app.kubernetes.io/part-of: cloud-native-devsecops
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: workload
+          image: career-projects/devsecops:a13-alpine-hardened
+          imagePullPolicy: Never
+          command: ["python", "/opt/a16/app.py"]
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: A16_STARTUP_DELAY_SECONDS
+              value: "0"
+            - name: A16_FAIL_READINESS
+              value: "false"
+            - name: A16_FAIL_LIVENESS
+              value: "false"
+          startupProbe:
+            httpGet:
+              path: /startupz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: app-source
+              mountPath: /opt/a16
+              readOnly: true
+      volumes:
+        - name: app-source
+          configMap:
+            name: a16-probe-app
+            defaultMode: 0444
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a16-probe-service
+  namespace: devsecops-a16-autoscaling
+spec:
+  selector:
+    app.kubernetes.io/name: a16-probe-workload
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

@@ -1,0 +1,11 @@
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/a24-gitops-workload   2/2     2            2           21m
+deployment.apps/a29-prometheus        1/1     1            1           2m5s
+
+NAME                          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/a24-gitops-workload   ClusterIP   10.108.168.144   <none>        8080/TCP   21m
+service/a29-prometheus        ClusterIP   10.106.35.179    <none>        9090/TCP   2m5s
+
+NAME                            ENDPOINTS                         AGE
+endpoints/a24-gitops-workload   10.1.0.153:8080,10.1.0.154:8080   21m
+endpoints/a29-prometheus        10.1.0.155:9090                   2m5s

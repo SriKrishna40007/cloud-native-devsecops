@@ -1,0 +1,35 @@
+{
+  "milestone": "A23",
+  "release_allowed": false,
+  "status": "BLOCKED",
+  "counts": {
+    "CRITICAL": 0,
+    "HIGH": 3,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "findings": [
+    {
+      "file": "tests\\fixtures\\a23\\missing-resource-limits.yaml",
+      "rule_id": "A23-K8S-004",
+      "severity": "HIGH",
+      "message": "[A23-K8S-004] Container \"application\" is missing its CPU limit.",
+      "remediation": "Define both CPU and memory limits for every container."
+    },
+    {
+      "file": "tests\\fixtures\\a23\\missing-resource-limits.yaml",
+      "rule_id": "A23-K8S-004",
+      "severity": "HIGH",
+      "message": "[A23-K8S-004] Container \"application\" is missing its memory limit.",
+      "remediation": "Define both CPU and memory limits for every container."
+    },
+    {
+      "file": "tests\\fixtures\\a23\\missing-resource-limits.yaml",
+      "rule_id": "A23-K8S-006",
+      "severity": "HIGH",
+      "message": "[A23-K8S-006] Container \"application\" does not use a digest-pinned image.",
+      "remediation": "Use an immutable image reference containing a verified sha256 digest."
+    }
+  ],
+  "errors": []
+}

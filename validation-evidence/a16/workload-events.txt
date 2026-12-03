@@ -1,0 +1,91 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                       MESSAGE
+37m         Normal    SuccessfulCreate               replicaset/a16-probe-workload-7c476dd977     Created pod: a16-probe-workload-7c476dd977-nz5rz
+37m         Normal    Scheduled                      pod/a16-probe-workload-7c476dd977-nz5rz      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-7c476dd977-nz5rz to a15-security-lab-control-plane
+37m         Normal    Pulled                         pod/a16-probe-workload-7c476dd977-nz5rz      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+37m         Normal    Created                        pod/a16-probe-workload-7c476dd977-nz5rz      Created container: workload
+37m         Normal    Started                        pod/a16-probe-workload-7c476dd977-nz5rz      Started container workload
+37m         Warning   Unhealthy                      pod/a16-probe-workload-7c476dd977-nz5rz      Startup probe failed: Get "http://10.240.48.12:8080/startupz": dial tcp 10.240.48.12:8080: connect: connection refused
+32m         Normal    SuccessfulCreate               replicaset/a16-probe-workload-64d7b4dfd4     Created pod: a16-probe-workload-64d7b4dfd4-2frhl
+32m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled up replica set a16-probe-workload-64d7b4dfd4 from 0 to 1
+32m         Normal    Scheduled                      pod/a16-probe-workload-64d7b4dfd4-2frhl      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-64d7b4dfd4-2frhl to a15-security-lab-control-plane
+32m         Normal    Pulled                         pod/a16-probe-workload-64d7b4dfd4-2frhl      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+32m         Normal    Created                        pod/a16-probe-workload-64d7b4dfd4-2frhl      Created container: workload
+32m         Normal    Started                        pod/a16-probe-workload-64d7b4dfd4-2frhl      Started container workload
+32m         Warning   Unhealthy                      pod/a16-probe-workload-64d7b4dfd4-2frhl      Startup probe failed: Get "http://10.240.48.13:8080/startupz": dial tcp 10.240.48.13:8080: connect: connection refused
+31m         Warning   Unhealthy                      pod/a16-probe-workload-64d7b4dfd4-2frhl      Readiness probe failed: HTTP probe failed with statuscode: 503
+29m         Normal    Killing                        pod/a16-probe-workload-64d7b4dfd4-2frhl      Stopping container workload
+29m         Normal    SuccessfulDelete               replicaset/a16-probe-workload-64d7b4dfd4     Deleted pod: a16-probe-workload-64d7b4dfd4-2frhl
+29m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled down replica set a16-probe-workload-64d7b4dfd4 from 1 to 0
+28m         Normal    SuccessfulCreate               replicaset/a16-probe-workload-6d87f744b8     Created pod: a16-probe-workload-6d87f744b8-6rbp5
+28m         Normal    Scheduled                      pod/a16-probe-workload-6d87f744b8-6rbp5      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-6d87f744b8-6rbp5 to a15-security-lab-control-plane
+28m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled up replica set a16-probe-workload-6d87f744b8 from 0 to 1
+28m         Normal    SuccessfulDelete               replicaset/a16-probe-workload-7c476dd977     Deleted pod: a16-probe-workload-7c476dd977-nz5rz
+28m         Normal    Killing                        pod/a16-probe-workload-7c476dd977-nz5rz      Stopping container workload
+27m         Warning   Unhealthy                      pod/a16-probe-workload-6d87f744b8-6rbp5      Startup probe failed: Get "http://10.240.48.14:8080/startupz": dial tcp 10.240.48.14:8080: connect: connection refused
+27m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/a16-probe-workload   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+27m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/a16-probe-workload   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+27m         Warning   Unhealthy                      pod/a16-probe-workload-6d87f744b8-6rbp5      Liveness probe failed: HTTP probe failed with statuscode: 500
+27m         Normal    Killing                        pod/a16-probe-workload-6d87f744b8-6rbp5      Container workload failed liveness probe, will be restarted
+27m         Normal    SuccessfulCreate               replicaset/a16-probe-workload-7c476dd977     Created pod: a16-probe-workload-7c476dd977-cg2w2
+27m         Normal    Scheduled                      pod/a16-probe-workload-7c476dd977-cg2w2      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-7c476dd977-cg2w2 to a15-security-lab-control-plane
+27m         Normal    Pulled                         pod/a16-probe-workload-7c476dd977-cg2w2      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+27m         Normal    Created                        pod/a16-probe-workload-7c476dd977-cg2w2      Created container: workload
+27m         Normal    Started                        pod/a16-probe-workload-7c476dd977-cg2w2      Started container workload
+27m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled down replica set a16-probe-workload-6d87f744b8 from 1 to 0
+27m         Normal    SuccessfulDelete               replicaset/a16-probe-workload-6d87f744b8     Deleted pod: a16-probe-workload-6d87f744b8-6rbp5
+26m         Normal    Created                        pod/a16-probe-workload-6d87f744b8-6rbp5      Created container: workload
+26m         Normal    Started                        pod/a16-probe-workload-6d87f744b8-6rbp5      Started container workload
+26m         Normal    Pulled                         pod/a16-probe-workload-6d87f744b8-6rbp5      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+26m         Warning   Unhealthy                      pod/a16-probe-workload-6d87f744b8-6rbp5      Readiness probe failed: Get "http://10.240.48.14:8080/readyz": dial tcp 10.240.48.14:8080: connect: connection refused
+26m         Normal    Killing                        pod/a16-probe-workload-6d87f744b8-6rbp5      Stopping container workload
+24m         Normal    SuccessfulCreate               replicaset/a16-probe-workload-85579d6f4c     Created pod: a16-probe-workload-85579d6f4c-sjsqv
+24m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled up replica set a16-probe-workload-85579d6f4c from 0 to 1
+24m         Normal    Scheduled                      pod/a16-probe-workload-85579d6f4c-sjsqv      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-85579d6f4c-sjsqv to a15-security-lab-control-plane
+24m         Normal    Started                        pod/a16-probe-workload-85579d6f4c-sjsqv      Started container workload
+24m         Normal    Created                        pod/a16-probe-workload-85579d6f4c-sjsqv      Created container: workload
+24m         Normal    Pulled                         pod/a16-probe-workload-85579d6f4c-sjsqv      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+23m         Warning   Unhealthy                      pod/a16-probe-workload-85579d6f4c-sjsqv      Startup probe failed: HTTP probe failed with statuscode: 503
+23m         Normal    Killing                        pod/a16-probe-workload-7c476dd977-cg2w2      Stopping container workload
+23m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled down replica set a16-probe-workload-7c476dd977 from 1 to 0
+23m         Normal    SuccessfulDelete               replicaset/a16-probe-workload-7c476dd977     Deleted pod: a16-probe-workload-7c476dd977-cg2w2
+13m         Normal    Scheduled                      pod/a16-probe-workload-7c476dd977-hfx5r      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-7c476dd977-hfx5r to a15-security-lab-control-plane
+13m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled up replica set a16-probe-workload-7c476dd977 from 0 to 1
+13m         Normal    SuccessfulCreate               replicaset/a16-probe-workload-7c476dd977     Created pod: a16-probe-workload-7c476dd977-hfx5r
+13m         Normal    Created                        pod/a16-probe-workload-7c476dd977-hfx5r      Created container: workload
+13m         Normal    Started                        pod/a16-probe-workload-7c476dd977-hfx5r      Started container workload
+13m         Normal    Pulled                         pod/a16-probe-workload-7c476dd977-hfx5r      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+12m         Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled down replica set a16-probe-workload-85579d6f4c from 1 to 0
+12m         Normal    SuccessfulDelete               replicaset/a16-probe-workload-85579d6f4c     Deleted pod: a16-probe-workload-85579d6f4c-sjsqv
+12m         Normal    Killing                        pod/a16-probe-workload-85579d6f4c-sjsqv      Stopping container workload
+12m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/a16-probe-workload   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+12m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/a16-probe-workload   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+10m         Normal    Pulled                         pod/a16-load-generator                       Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+10m         Normal    Scheduled                      pod/a16-load-generator                       Successfully assigned devsecops-a16-autoscaling/a16-load-generator to a15-security-lab-control-plane
+10m         Normal    Created                        pod/a16-load-generator                       Created container: load-generator
+10m         Normal    Started                        pod/a16-load-generator                       Started container load-generator
+9m57s       Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled up replica set a16-probe-workload-7c476dd977 from 1 to 2
+9m57s       Normal    Scheduled                      pod/a16-probe-workload-7c476dd977-6lx8m      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-7c476dd977-6lx8m to a15-security-lab-control-plane
+9m57s       Normal    SuccessfulCreate               replicaset/a16-probe-workload-7c476dd977     Created pod: a16-probe-workload-7c476dd977-6lx8m
+9m57s       Normal    SuccessfulRescale              horizontalpodautoscaler/a16-probe-workload   New size: 2; reason: cpu resource utilization (percentage of request) above target
+9m56s       Normal    Started                        pod/a16-probe-workload-7c476dd977-6lx8m      Started container workload
+9m56s       Normal    Pulled                         pod/a16-probe-workload-7c476dd977-6lx8m      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+9m56s       Normal    Created                        pod/a16-probe-workload-7c476dd977-6lx8m      Created container: workload
+9m27s       Normal    SuccessfulRescale              horizontalpodautoscaler/a16-probe-workload   New size: 3; reason: cpu resource utilization (percentage of request) above target
+9m27s       Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled up replica set a16-probe-workload-7c476dd977 from 2 to 3
+9m27s       Normal    SuccessfulCreate               replicaset/a16-probe-workload-7c476dd977     Created pod: a16-probe-workload-7c476dd977-qg6nt
+9m27s       Normal    Scheduled                      pod/a16-probe-workload-7c476dd977-qg6nt      Successfully assigned devsecops-a16-autoscaling/a16-probe-workload-7c476dd977-qg6nt to a15-security-lab-control-plane
+9m26s       Normal    Started                        pod/a16-probe-workload-7c476dd977-qg6nt      Started container workload
+9m26s       Normal    Created                        pod/a16-probe-workload-7c476dd977-qg6nt      Created container: workload
+9m26s       Normal    Pulled                         pod/a16-probe-workload-7c476dd977-qg6nt      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+5m27s       Normal    ScalingReplicaSet              deployment/a16-probe-workload                Scaled down replica set a16-probe-workload-7c476dd977 from 3 to 1
+5m27s       Normal    SuccessfulRescale              horizontalpodautoscaler/a16-probe-workload   New size: 1; reason: All metrics below target
+5m27s       Normal    Killing                        pod/a16-probe-workload-7c476dd977-6lx8m      Stopping container workload
+5m27s       Normal    Killing                        pod/a16-probe-workload-7c476dd977-qg6nt      Stopping container workload
+5m27s       Normal    SuccessfulDelete               replicaset/a16-probe-workload-7c476dd977     Deleted pod: a16-probe-workload-7c476dd977-6lx8m
+5m27s       Normal    SuccessfulDelete               replicaset/a16-probe-workload-7c476dd977     Deleted pod: a16-probe-workload-7c476dd977-qg6nt
+4m57s       Warning   Unhealthy                      pod/a16-probe-workload-7c476dd977-6lx8m      Readiness probe failed: Get "http://10.240.48.19:8080/readyz": dial tcp 10.240.48.19:8080: connect: invalid argument
+4m57s       Warning   Unhealthy                      pod/a16-probe-workload-7c476dd977-qg6nt      Readiness probe failed: Get "http://10.240.48.20:8080/readyz": dial tcp 10.240.48.20:8080: connect: invalid argument
+4m13s       Normal    Scheduled                      pod/a16-memory-pressure                      Successfully assigned devsecops-a16-autoscaling/a16-memory-pressure to a15-security-lab-control-plane
+4m13s       Normal    Pulled                         pod/a16-memory-pressure                      Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+4m13s       Normal    Started                        pod/a16-memory-pressure                      Started container memory-pressure
+4m13s       Normal    Created                        pod/a16-memory-pressure                      Created container: memory-pressure

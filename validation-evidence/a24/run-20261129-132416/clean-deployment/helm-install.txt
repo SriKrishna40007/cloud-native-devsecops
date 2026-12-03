@@ -1,0 +1,6 @@
+NAME: a24-repro-check
+LAST DEPLOYED: Sun Nov 29 13:30:56 2026
+NAMESPACE: devsecops-a24-repro-check
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None

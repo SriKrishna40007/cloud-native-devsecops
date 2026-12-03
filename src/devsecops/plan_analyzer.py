@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+from .iam_policy import analyze_iam_policy
 from .security_patterns import (
     IdentityGrant,
     NetworkRule,
@@ -151,28 +152,111 @@ def _findings_for_resource(item: dict[str, Any]) -> list[RiskFinding]:
             key in {"role_definition_name", "role_name", "role"}
             and isinstance(value, str)
             and value.strip().casefold() in broad_roles
-            for key, value in _walk(combined)
+            for key, value in _walk(after)
         )
-        wildcard_permission = any(
-            key in {"actions", "action", "resources", "resource"} and _contains_wildcard(value)
-            for key, value in _walk(combined)
-        )
-        if privileged_role or wildcard_permission:
-            reason = (
-                "A broad privileged role is assigned."
-                if privileged_role
-                else "An identity policy contains wildcard permissions."
+
+        policy_keys = {
+            "policy",
+            "assume_role_policy",
+            "assume_role_policy_document",
+            "inline_policy",
+        }
+        policy_documents = [
+            value
+            for key, value in _walk(after)
+            if key in policy_keys
+            and (
+                (isinstance(value, dict) and "Statement" in value)
+                or (isinstance(value, str) and value.lstrip().startswith("{"))
             )
+        ]
+
+        detailed_policy_analysis = False
+        policy_risks: list[PatternFinding] = []
+        risk_categories = {
+            "wildcard-actions",
+            "wildcard-resources",
+            "unrestricted-principal",
+            "broad-not-action",
+            "broad-not-resource",
+            "privilege-management-capability",
+            "dangerous-privilege-permission",
+            "role-assumption-delegation",
+            "policy-modification-risk",
+            "credential-lifecycle-risk",
+            "privilege-escalation-path",
+            "privilege-escalation-risk-score",
+            "condition-broad-match",
+            "condition-if-exists",
+            "condition-null-true",
+            "condition-combination",
+        }
+
+        for policy_document in policy_documents:
+            try:
+                policy_findings = analyze_iam_policy(policy_document)
+            except ValueError:
+                # Preserve legacy detection for incomplete provider policy shapes.
+                continue
+
+            detailed_policy_analysis = True
+
+            for finding in policy_findings:
+                findings.append(
+                    RiskFinding(
+                        address,
+                        resource_type,
+                        actions,
+                        finding.severity,
+                        finding.category,
+                        finding.category.replace("-", " ").title(),
+                        finding.detail,
+                        finding.remediation,
+                    )
+                )
+
+            policy_risks.extend(
+                finding for finding in policy_findings if finding.category in risk_categories
+            )
+
+        legacy_wildcard = False
+        if not detailed_policy_analysis:
+            legacy_wildcard = any(
+                key in {"actions", "action", "resources", "resource"} and _contains_wildcard(value)
+                for key, value in _walk(after)
+            )
+
+        # Emit exactly one privilege summary per Terraform resource.
+        summary_reasons = []
+        if policy_risks:
+            summary_reasons.append(
+                "One or more IAM policy documents contain broad permissions "
+                "or sensitive identity-management capabilities."
+            )
+        if privileged_role:
+            summary_reasons.append("A broad privileged role is assigned.")
+        if legacy_wildcard:
+            summary_reasons.append("An identity policy contains wildcard permissions.")
+
+        if summary_reasons:
+            critical_risk = (
+                privileged_role
+                or legacy_wildcard
+                or any(finding.severity == "CRITICAL" for finding in policy_risks)
+            )
+            severity = "CRITICAL" if critical_risk else "HIGH"
+
             findings.append(
                 RiskFinding(
                     address,
                     resource_type,
                     actions,
-                    "CRITICAL",
+                    severity,
                     "privilege-expansion",
-                    "Broad identity privilege",
-                    reason,
-                    "Replace broad roles and wildcard permissions with explicit "
+                    "IAM privilege risk",
+                    " ".join(summary_reasons),
+                    "Review detailed IAM findings, restrict privileged role "
+                    "assignments, and reduce permissions to explicitly approved "
                     "least-privilege grants.",
                 )
             )

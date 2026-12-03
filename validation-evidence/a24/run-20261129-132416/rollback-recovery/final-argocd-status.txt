@@ -1,0 +1,2 @@
+NAME         SYNC STATUS   HEALTH STATUS
+a24-gitops   Synced        Healthy

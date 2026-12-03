@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools==80.9.0"]
+requires = ["setuptools==84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,6 +11,7 @@ requires-python = ">=3.13,<3.14"
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
+    "coverage==7.17.5",
     "ruff==0.15.22",
 ]
 
@@ -31,3 +32,12 @@ select = ["E", "F", "I", "B", "UP"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["devsecops"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80

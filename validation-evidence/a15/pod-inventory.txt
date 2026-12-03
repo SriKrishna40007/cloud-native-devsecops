@@ -1,0 +1,16 @@
+NAMESPACE                    NAME                                                     READY   STATUS      RESTARTS      AGE     IP             NODE                             NOMINATED NODE   READINESS GATES
+devsecops-a15-egress-sink    a15-egress-sink                                          1/1     Running     0             2m38s   10.240.48.10   a15-security-lab-control-plane   <none>           <none>
+devsecops-a15-netpol-probe   a15-net-client                                           1/1     Running     1 (51m ago)   111m    10.240.48.6    a15-security-lab-control-plane   <none>           <none>
+devsecops-a15-netpol-probe   a15-net-server                                           1/1     Running     0             111m    10.240.48.5    a15-security-lab-control-plane   <none>           <none>
+devsecops-a15-netpol-probe   a15-net-untrusted                                        1/1     Running     1 (51m ago)   111m    10.240.48.7    a15-security-lab-control-plane   <none>           <none>
+devsecops-a15-netpol-probe   a15-secret-consumer                                      0/1     Completed   0             4m27s   10.240.48.9    a15-security-lab-control-plane   <none>           <none>
+kube-system                  calico-kube-controllers-845466664d-kfps7                 1/1     Running     0             117m    10.240.48.4    a15-security-lab-control-plane   <none>           <none>
+kube-system                  calico-node-shm4p                                        1/1     Running     0             117m    172.22.0.2     a15-security-lab-control-plane   <none>           <none>
+kube-system                  coredns-66bc5c9577-hcpjs                                 1/1     Running     0             125m    10.240.48.1    a15-security-lab-control-plane   <none>           <none>
+kube-system                  coredns-66bc5c9577-pf6qr                                 1/1     Running     0             125m    10.240.48.2    a15-security-lab-control-plane   <none>           <none>
+kube-system                  etcd-a15-security-lab-control-plane                      1/1     Running     0             125m    172.22.0.2     a15-security-lab-control-plane   <none>           <none>
+kube-system                  kube-apiserver-a15-security-lab-control-plane            1/1     Running     0             125m    172.22.0.2     a15-security-lab-control-plane   <none>           <none>
+kube-system                  kube-controller-manager-a15-security-lab-control-plane   1/1     Running     0             125m    172.22.0.2     a15-security-lab-control-plane   <none>           <none>
+kube-system                  kube-proxy-dfvct                                         1/1     Running     0             125m    172.22.0.2     a15-security-lab-control-plane   <none>           <none>
+kube-system                  kube-scheduler-a15-security-lab-control-plane            1/1     Running     0             125m    172.22.0.2     a15-security-lab-control-plane   <none>           <none>
+local-path-storage           local-path-provisioner-57f858859-mr9tn                   1/1     Running     0             125m    10.240.48.3    a15-security-lab-control-plane   <none>           <none>

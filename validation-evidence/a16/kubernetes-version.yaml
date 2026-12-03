@@ -1,0 +1,26 @@
+clientVersion:
+  buildDate: "2025-09-09T19:44:50Z"
+  compiler: gc
+  gitCommit: 93248f9ae092f571eb870b7664c534bfc7d00f03
+  gitTreeState: clean
+  gitVersion: v1.34.1
+  goVersion: go1.24.6
+  major: "1"
+  minor: "34"
+  platform: windows/amd64
+kustomizeVersion: v5.7.1
+serverVersion:
+  buildDate: "2026-08-20T15:15:37Z"
+  compiler: gc
+  emulationMajor: "1"
+  emulationMinor: "34"
+  gitCommit: 3a634765b787dd069f7f714fa77d767cb7d43795
+  gitTreeState: clean
+  gitVersion: v1.34.11
+  goVersion: go1.26.5
+  major: "1"
+  minCompatibilityMajor: "1"
+  minCompatibilityMinor: "33"
+  minor: "34"
+  platform: linux/amd64
+

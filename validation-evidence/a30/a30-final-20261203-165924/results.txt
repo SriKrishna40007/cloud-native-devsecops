@@ -1,0 +1,6 @@
+full-tests exit_code=0
+lint exit_code=0
+format exit_code=0
+compile exit_code=0
+dependency-check exit_code=0
+whitespace exit_code=0

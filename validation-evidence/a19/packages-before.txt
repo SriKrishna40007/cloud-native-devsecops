@@ -1,0 +1,10 @@
+# Editable Git install with no remote (cloud-native-devsecops==0.1.0)
+-e d:\career-projects\cloud-native-devsecops
+colorama==0.4.6
+iniconfig==2.3.1
+packaging==26.3
+pip==25.1.1
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+ruff==0.15.22

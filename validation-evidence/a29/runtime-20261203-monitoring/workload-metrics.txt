@@ -1,0 +1,22 @@
+# HELP workload_http_requests_total Total HTTP requests.
+# TYPE workload_http_requests_total counter
+workload_http_requests_total{path="/healthz",status="200"} 50
+workload_http_requests_total{path="/readyz",status="200"} 99
+workload_http_requests_total{path="/version",status="200"} 1
+# HELP workload_http_request_duration_seconds HTTP request duration.
+# TYPE workload_http_request_duration_seconds histogram
+workload_http_request_duration_seconds_bucket{le="0.05"} 150
+workload_http_request_duration_seconds_bucket{le="0.1"} 150
+workload_http_request_duration_seconds_bucket{le="0.25"} 150
+workload_http_request_duration_seconds_bucket{le="0.5"} 150
+workload_http_request_duration_seconds_bucket{le="1.0"} 150
+workload_http_request_duration_seconds_bucket{le="2.5"} 150
+workload_http_request_duration_seconds_bucket{le="+Inf"} 150
+workload_http_request_duration_seconds_sum 0.055043
+workload_http_request_duration_seconds_count 150
+# HELP workload_service_ready Application readiness state.
+# TYPE workload_service_ready gauge
+workload_service_ready 1
+# HELP workload_process_uptime_seconds Application uptime.
+# TYPE workload_process_uptime_seconds gauge
+workload_process_uptime_seconds 487.542

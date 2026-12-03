@@ -1,0 +1,81 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://career-projects.local/a20/docker-build/v1",
+      "externalParameters": {
+        "build_command": [
+          "docker",
+          "build",
+          "--file",
+          "platform/docker/Dockerfile.alpine-candidate",
+          "--tag",
+          "career-projects/devsecops:a20-provenance",
+          "."
+        ],
+        "context": ".",
+        "dockerfile": "platform/docker/Dockerfile.alpine-candidate",
+        "git_commit": "0821e819ecc7846201c191645fb3a3f5310fae3d",
+        "git_dirty": true,
+        "git_status_sha256": "78fcc11279bdb3024fa8215aae889c2ac81410f70a19ecb9434ffed1c28e6c6e",
+        "image_tag": "career-projects/devsecops:a20-provenance",
+        "source_tree_sha256": "bc2beba7f305f8a0b80367bd79c45d4efe4d3d1d8a06fc040acfd320eec55224"
+      },
+      "internalParameters": {
+        "cosign_version": "______   ______        _______. __    _______ .__   __.\n /      | /  __  \\      /       ||  |  /  _____||  \\ |  |\n|  ,----'|  |  |  |    |   (----`|  | |  |  __  |   \\|  |\n|  |     |  |  |  |     \\   \\    |  | |  | |_ | |  . `  |\n|  `----.|  `--'  | .----)   |   |  | |  |__| | |  |\\   |\n \\______| \\______/  |_______/    |__|  \\______| |__| \\__|\ncosign: A tool for Container Signing, Verification and Storage in an OCI registry\n\nGitVersion:    v3.1.6\nGitCommit:     252f10a80ba871152a12e5ee324ad1e02c85d079\nGitTreeState:  clean\nBuildDate:     2026-11-25T21:32:12Z\nGoVersion:     go1.27.3\nCompiler:      gc\nPlatform:      windows/amd64",
+        "docker_server_version": "28.5.1"
+      },
+      "resolvedDependencies": [
+        {
+          "digest": {
+            "sha256": "bc2beba7f305f8a0b80367bd79c45d4efe4d3d1d8a06fc040acfd320eec55224"
+          },
+          "uri": "file:source-tree"
+        },
+        {
+          "digest": {
+            "gitCommit": "0821e819ecc7846201c191645fb3a3f5310fae3d"
+          },
+          "uri": "git+local:D:/Career-Projects/cloud-native-devsecops"
+        },
+        {
+          "digest": {
+            "sha256": "a2d790db3a57442e82dfd6f6b66fa88d9c43db8578ea1bc49949e57a6d8d8bc9"
+          },
+          "uri": "file:platform/docker/Dockerfile.alpine-candidate"
+        },
+        {
+          "digest": {
+            "sha256": "9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e"
+          },
+          "uri": "python:3.13-alpine"
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "local-docker-engine"
+      },
+      "metadata": {
+        "completeness": {
+          "environment": true,
+          "materials": true,
+          "parameters": true
+        },
+        "finishedOn": "2026-11-28T13:29:33.450315+00:00",
+        "invocationId": "ce5557ad-f909-43a4-a58d-ea809260a7e3",
+        "reproducible": false,
+        "startedOn": "2026-11-28T13:29:31.522816+00:00"
+      }
+    }
+  },
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "bdefcaf9d3ff9a3fa09dd76ca2b4c37136a57efd4bfef78678c21da624ee9eba"
+      },
+      "name": "career-projects/devsecops:a20-provenance"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "3"
+    creationTimestamp: "2026-11-28T10:22:55Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/name: a17-recovery-workload
+      app.kubernetes.io/part-of: cloud-native-devsecops
+      pod-template-hash: 7b49bd74bb
+    name: a17-recovery-workload-7b49bd74bb
+    namespace: devsecops-a17-recovery
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: a17-recovery-workload
+      uid: 0d768279-a3d9-44f8-bd7f-826ba18d68dc
+    resourceVersion: "20166"
+    uid: ffdec8a2-78e5-4b39-b416-09c251432128
+  spec:
+    minReadySeconds: 5
+    replicas: 0
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: a17-recovery-workload
+        pod-template-hash: 7b49bd74bb
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/name: a17-recovery-workload
+          app.kubernetes.io/part-of: cloud-native-devsecops
+          pod-template-hash: 7b49bd74bb
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - command:
+          - python
+          - /opt/a17/app.py
+          env:
+          - name: A17_APP_VERSION
+            value: v3
+          - name: A17_FAIL_MODE
+            value: crash
+          image: career-projects/devsecops:a13-alpine-hardened
+          imagePullPolicy: Never
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: workload
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 2
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 128Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /opt/a17
+            name: app-source
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: false
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 292
+            name: a17-recovery-app
+          name: app-source
+  status:
+    observedGeneration: 2
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "4"
+      deployment.kubernetes.io/revision-history: "2"
+    creationTimestamp: "2026-11-28T10:22:01Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/name: a17-recovery-workload
+      app.kubernetes.io/part-of: cloud-native-devsecops
+      pod-template-hash: 7d567f4f66
+    name: a17-recovery-workload-7d567f4f66
+    namespace: devsecops-a17-recovery
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: a17-recovery-workload
+      uid: 0d768279-a3d9-44f8-bd7f-826ba18d68dc
+    resourceVersion: "20155"
+    uid: 73dfa157-09dc-42f0-b463-9bb6df2e9ff7
+  spec:
+    minReadySeconds: 5
+    replicas: 2
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: a17-recovery-workload
+        pod-template-hash: 7d567f4f66
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/name: a17-recovery-workload
+          app.kubernetes.io/part-of: cloud-native-devsecops
+          pod-template-hash: 7d567f4f66
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - command:
+          - python
+          - /opt/a17/app.py
+          env:
+          - name: A17_APP_VERSION
+            value: v2
+          - name: A17_FAIL_MODE
+            value: none
+          image: career-projects/devsecops:a13-alpine-hardened
+          imagePullPolicy: Never
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: workload
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 2
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 128Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /opt/a17
+            name: app-source
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: false
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 292
+            name: a17-recovery-app
+          name: app-source
+  status:
+    availableReplicas: 2
+    fullyLabeledReplicas: 2
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-11-28T10:18:48Z"
+    generation: 3
+    labels:
+      app.kubernetes.io/name: a17-recovery-workload
+      app.kubernetes.io/part-of: cloud-native-devsecops
+      pod-template-hash: 7f4976647c
+    name: a17-recovery-workload-7f4976647c
+    namespace: devsecops-a17-recovery
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: a17-recovery-workload
+      uid: 0d768279-a3d9-44f8-bd7f-826ba18d68dc
+    resourceVersion: "19802"
+    uid: 6d4cb8b5-f1fd-4543-a455-ec3689ba0980
+  spec:
+    minReadySeconds: 5
+    replicas: 0
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: a17-recovery-workload
+        pod-template-hash: 7f4976647c
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/name: a17-recovery-workload
+          app.kubernetes.io/part-of: cloud-native-devsecops
+          pod-template-hash: 7f4976647c
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - command:
+          - python
+          - /opt/a17/app.py
+          env:
+          - name: A17_APP_VERSION
+            value: v1
+          - name: A17_FAIL_MODE
+            value: none
+          image: career-projects/devsecops:a13-alpine-hardened
+          imagePullPolicy: Never
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: workload
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 2
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 128Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /opt/a17
+            name: app-source
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: false
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 292
+            name: a17-recovery-app
+          name: app-source
+  status:
+    observedGeneration: 3
+    replicas: 0
+kind: List
+metadata:
+  resourceVersion: ""

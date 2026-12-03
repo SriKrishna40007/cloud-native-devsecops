@@ -1,0 +1,27 @@
+[
+  {
+    "name": "synthetic-vulnerable-package",
+    "version": "1.0.0",
+    "vulns": [
+      {
+        "id": "PYSEC-A21-TEST-001",
+        "description": "Synthetic critical dependency vulnerability.",
+        "fix_versions": ["1.0.1"],
+        "aliases": [],
+        "cvss_score": 9.8
+      }
+    ]
+  },
+  {
+    "name": "synthetic-unknown-package",
+    "version": "2.0.0",
+    "vulns": [
+      {
+        "id": "PYSEC-A21-TEST-UNKNOWN",
+        "description": "Synthetic advisory without severity metadata.",
+        "fix_versions": [],
+        "aliases": []
+      }
+    ]
+  }
+]

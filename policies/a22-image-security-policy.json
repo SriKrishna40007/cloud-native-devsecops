@@ -1,0 +1,20 @@
+{
+  "policy_version": "1.0",
+  "blocking_severities": ["CRITICAL", "HIGH", "UNKNOWN"],
+  "warning_severities": ["MEDIUM", "LOW"],
+  "required_dockerignore_entries": [
+    ".env",
+    ".env.*",
+    "*.key",
+    "*.pem",
+    "secrets",
+    "artifacts",
+    "validation-evidence"
+  ],
+  "required_runtime_user": "10001:10001",
+  "provenance": {
+    "required": true,
+    "signature_verification": "cosign-verify-blob",
+    "subject_digest": "docker-image-id-sha256"
+  }
+}

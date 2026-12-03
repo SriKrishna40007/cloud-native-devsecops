@@ -1,0 +1,40 @@
+{
+  "blocker_count": 0,
+  "blockers": [],
+  "errors": [],
+  "finding_count": 0,
+  "findings": [],
+  "generated_at_utc": "2026-11-28T16:03:21.702100+00:00",
+  "policy_version": "1.0",
+  "release_allowed": true,
+  "scanners": {
+    "iac": {
+      "raw_report": "iac-trivy.json",
+      "return_code": 0,
+      "status": "completed",
+      "tool": "trivy"
+    },
+    "sast": {
+      "raw_report": "sast-ruff.json",
+      "return_code": 0,
+      "status": "completed",
+      "tool": "ruff"
+    },
+    "sca": {
+      "raw_report": "sca-pip-audit.json",
+      "return_code": 0,
+      "status": "completed",
+      "tool": "pip-audit"
+    }
+  },
+  "schema_version": "1.0",
+  "severity_counts": {
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "LOW": 0,
+    "MEDIUM": 0,
+    "UNKNOWN": 0
+  },
+  "warning_count": 0,
+  "warnings": []
+}

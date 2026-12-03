@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: a15-probe-default-deny-ingress
+  namespace: devsecops-a15-netpol-probe
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress

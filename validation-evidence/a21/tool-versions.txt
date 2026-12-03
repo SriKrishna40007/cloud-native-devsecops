@@ -1,0 +1,26 @@
+Python environment:
+Python 3.13.5
+
+Ruff:
+ruff 0.15.22
+
+Pytest:
+pytest 9.2.0
+
+SCA scanner:
+pip-audit 2.10.1
+Executable: C:\Users\KRISHNA APB\AppData\Local\Programs\Python\Python313\Scripts\pip-audit.exe
+Execution environment: system Python
+Python 3.13.5
+Audit target: requirements.lock
+
+IaC scanner:
+Version: 0.76.2
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-11-28 01:04:49.651015735 +0000 UTC
+  NextUpdate: 2026-11-29 01:04:49.651015475 +0000 UTC
+  DownloadedAt: 2026-11-28 04:59:09.0520603 +0000 UTC
+Check Bundle:
+  Digest: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058
+  DownloadedAt: 2026-11-28 05:01:11.0757145 +0000 UTC

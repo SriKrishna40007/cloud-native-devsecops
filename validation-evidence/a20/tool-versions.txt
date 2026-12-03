@@ -1,0 +1,37 @@
+Docker:
+28.5.1 / 28.5.1
+
+Syft:
+Application:   syft
+Version:       1.57.2
+BuildDate:     2026-11-16T19:59:16Z
+GitCommit:     1a72047fd46c72e0a12ee77e24b23d2316753d08
+GitDescription: v1.57.2
+Platform:      windows/amd64
+GoVersion:     go1.27.3
+Compiler:      gc
+SchemaVersion: 16.1.13
+
+Cosign:
+  ______   ______        _______. __    _______ .__   __.
+ /      | /  __  \      /       ||  |  /  _____||  \ |  |
+|  ,----'|  |  |  |    |   (----`|  | |  |  __  |   \|  |
+|  |     |  |  |  |     \   \    |  | |  | |_ | |  . `  |
+|  `----.|  `--'  | .----)   |   |  | |  |__| | |  |\   |
+ \______| \______/  |_______/    |__|  \______| |__| \__|
+cosign: A tool for Container Signing, Verification and Storage in an OCI registry
+
+GitVersion:    v3.1.6
+GitCommit:     252f10a80ba871152a12e5ee324ad1e02c85d079
+GitTreeState:  clean
+BuildDate:     2026-11-25T21:32:12Z
+GoVersion:     go1.27.3
+Compiler:      gc
+Platform:      windows/amd64
+
+
+Python:
+Python 3.13.5
+
+Ruff:
+ruff 0.15.22

@@ -1,0 +1,51 @@
+ERROR: Exception:
+Traceback (most recent call last):
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_internal\cli\base_command.py", line 109, in _run_wrapper
+    status = _inner_run()
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_internal\cli\base_command.py", line 102, in _inner_run
+    return self.run(options, args)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_internal\commands\inspect.py", line 62, in run
+    print_json(data=output)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\__init__.py", line 106, in print_json
+    get_console().print_json(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        json,
+        ^^^^^
+    ...<8 lines>...
+        sort_keys=sort_keys,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\console.py", line 1806, in print_json
+    self.print(json_renderable, soft_wrap=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\console.py", line 1697, in print
+    with self:
+         ^^^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\console.py", line 870, in __exit__
+    self._exit_buffer()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\console.py", line 826, in _exit_buffer
+    self._check_buffer()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\console.py", line 2038, in _check_buffer
+    self._write_buffer()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\console.py", line 2074, in _write_buffer
+    legacy_windows_render(buffer, LegacyWindowsTerm(self.file))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\_windows_renderer.py", line 17, in legacy_windows_render
+    term.write_styled(text, style)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\_win32_console.py", line 441, in write_styled
+    self.write_text(text)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip\_vendor\rich\_win32_console.py", line 402, in write_text
+    self.write(text)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\KRISHNA APB\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 1191-1192: character maps to <undefined>

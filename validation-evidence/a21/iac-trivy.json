@@ -1,0 +1,21 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a222e5-97ca-75ca-834c-e4ba9c80b1cb",
+  "CreatedAt": "2026-11-28T21:33:21.6743795+05:30",
+  "ArtifactName": "D:/Career-Projects/cloud-native-devsecops/infra/opentofu",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "environments/local",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 51,
+        "Failures": 0
+      }
+    }
+  ]
+}

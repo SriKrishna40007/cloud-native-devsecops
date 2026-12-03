@@ -1,0 +1,59 @@
+Name:                   a17-recovery-workload
+Namespace:              devsecops-a17-recovery
+CreationTimestamp:      Sat, 28 Nov 2026 15:48:48 +0530
+Labels:                 app.kubernetes.io/name=a17-recovery-workload
+                        app.kubernetes.io/part-of=cloud-native-devsecops
+Annotations:            deployment.kubernetes.io/revision: 4
+Selector:               app.kubernetes.io/name=a17-recovery-workload
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        5
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:  app.kubernetes.io/name=a17-recovery-workload
+           app.kubernetes.io/part-of=cloud-native-devsecops
+  Containers:
+   workload:
+    Image:      career-projects/devsecops:a13-alpine-hardened
+    Port:       8080/TCP (http)
+    Host Port:  0/TCP (http)
+    Command:
+      python
+      /opt/a17/app.py
+    Limits:
+      cpu:     500m
+      memory:  128Mi
+    Requests:
+      cpu:      100m
+      memory:   64Mi
+    Liveness:   http-get http://:http/healthz delay=0s timeout=1s period=5s #success=1 #failure=3
+    Readiness:  http-get http://:http/readyz delay=0s timeout=1s period=2s #success=1 #failure=2
+    Environment:
+      A17_APP_VERSION:  v2
+      A17_FAIL_MODE:    none
+    Mounts:
+      /opt/a17 from app-source (ro)
+  Volumes:
+   app-source:
+    Type:          ConfigMap (a volume populated by a ConfigMap)
+    Name:          a17-recovery-app
+    Optional:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  a17-recovery-workload-7f4976647c (0/0 replicas created), a17-recovery-workload-7b49bd74bb (0/0 replicas created)
+NewReplicaSet:   a17-recovery-workload-7d567f4f66 (2/2 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  9m38s  deployment-controller  Scaled up replica set a17-recovery-workload-7f4976647c from 0 to 2
+  Normal  ScalingReplicaSet  6m25s  deployment-controller  Scaled up replica set a17-recovery-workload-7d567f4f66 from 0 to 1
+  Normal  ScalingReplicaSet  6m17s  deployment-controller  Scaled down replica set a17-recovery-workload-7f4976647c from 2 to 1
+  Normal  ScalingReplicaSet  6m17s  deployment-controller  Scaled up replica set a17-recovery-workload-7d567f4f66 from 1 to 2
+  Normal  ScalingReplicaSet  6m10s  deployment-controller  Scaled down replica set a17-recovery-workload-7f4976647c from 1 to 0
+  Normal  ScalingReplicaSet  5m31s  deployment-controller  Scaled up replica set a17-recovery-workload-7b49bd74bb from 0 to 1
+  Normal  ScalingReplicaSet  2m53s  deployment-controller  Scaled down replica set a17-recovery-workload-7b49bd74bb from 1 to 0

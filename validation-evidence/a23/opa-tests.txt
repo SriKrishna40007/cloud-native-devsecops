@@ -1,0 +1,34 @@
+policies\a23\kubernetes_test.rego:215:
+data.main.test_missing_pod_spec_fails_closed: PASS (2.5863ms)
+policies\a23\kubernetes_test.rego:224:
+data.main.test_container_non_root_setting_overrides_pod_default: PASS (5.8449ms)
+policies\a23\kubernetes_test.rego:23:
+data.main.test_secure_pod_has_no_violations: PASS (6.8462ms)
+policies\a23\kubernetes_test.rego:170:
+data.main.test_cronjob_template_is_checked: PASS (6.8462ms)
+policies\a23\kubernetes_test.rego:82:
+data.main.test_host_network_is_blocked: PASS (5.8464ms)
+policies\a23\kubernetes_test.rego:192:
+data.main.test_ephemeral_container_is_checked: PASS (6.8462ms)
+policies\a23\kubernetes_test.rego:152:
+data.main.test_missing_memory_limit_is_blocked: PASS (7.8454ms)
+policies\a23\kubernetes_test.rego:127:
+data.main.test_unrelated_resource_is_not_a_workload: PASS (0s)
+policies\a23\kubernetes_test.rego:246:
+data.main.test_malformed_digest_is_blocked: PASS (3.7506ms)
+policies\a23\kubernetes_test.rego:264:
+data.main.test_ephemeral_container_does_not_require_resource_limits: PASS (13.3706ms)
+policies\a23\kubernetes_test.rego:101:
+data.main.test_mutable_image_is_blocked: PASS (5.5252ms)
+policies\a23\kubernetes_test.rego:119:
+data.main.test_workload_without_regular_containers_is_blocked: PASS (7.5404ms)
+policies\a23\kubernetes_test.rego:27:
+data.main.test_privileged_container_is_blocked: PASS (6.5412ms)
+policies\a23\kubernetes_test.rego:134:
+data.main.test_missing_cpu_limit_is_blocked: PASS (4.0173ms)
+policies\a23\kubernetes_test.rego:63:
+data.main.test_root_uid_zero_is_blocked_even_with_non_root_flag: PASS (6.5412ms)
+policies\a23\kubernetes_test.rego:40:
+data.main.test_init_container_is_checked: PASS (6.5412ms)
+--------------------------------------------------------------------------------
+PASS: 16/16

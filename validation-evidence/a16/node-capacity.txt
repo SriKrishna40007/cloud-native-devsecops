@@ -1,0 +1,88 @@
+Name:               a15-security-lab-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=a15-security-lab-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    projectcalico.org/IPv4Address: 172.22.0.2/16
+                    projectcalico.org/IPv4IPIPTunnelAddr: 10.240.48.0
+                    projectcalico.org/Interfaces: [{"name":"eth0","addresses":["172.22.0.2"]}]
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sat, 28 Nov 2026 11:58:31 +0530
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  a15-security-lab-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Sat, 28 Nov 2026 15:10:57 +0530
+Conditions:
+  Type                 Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----                 ------  -----------------                 ------------------                ------                       -------
+  NetworkUnavailable   False   Sat, 28 Nov 2026 12:08:11 +0530   Sat, 28 Nov 2026 12:08:11 +0530   CalicoIsUp                   Calico is running on this node
+  MemoryPressure       False   Sat, 28 Nov 2026 15:10:45 +0530   Sat, 28 Nov 2026 11:58:30 +0530   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure         False   Sat, 28 Nov 2026 15:10:45 +0530   Sat, 28 Nov 2026 11:58:30 +0530   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure          False   Sat, 28 Nov 2026 15:10:45 +0530   Sat, 28 Nov 2026 11:58:30 +0530   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready                True    Sat, 28 Nov 2026 15:10:45 +0530   Sat, 28 Nov 2026 12:07:14 +0530   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.22.0.2
+  Hostname:    a15-security-lab-control-plane
+Capacity:
+  cpu:                8
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8016092Ki
+  pods:               110
+Allocatable:
+  cpu:                8
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8016092Ki
+  pods:               110
+System Info:
+  Machine ID:                 5fd41ccce7424fe1a288e828fab98dbc
+  System UUID:                5fd41ccce7424fe1a288e828fab98dbc
+  Boot ID:                    ab969326-bdbe-432a-b42f-6d4743ef225f
+  Kernel Version:             6.6.87.2-microsoft-standard-WSL2
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.34.11
+  Kube-Proxy Version:         
+PodCIDR:                      10.240.0.0/24
+PodCIDRs:                     10.240.0.0/24
+ProviderID:                   kind://docker/a15-security-lab/a15-security-lab-control-plane
+Non-terminated Pods:          (16 in total)
+  Namespace                   Name                                                      CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                                      ------------  ----------  ---------------  -------------  ---
+  devsecops-a15-egress-sink   a15-egress-sink                                           0 (0%)        0 (0%)      0 (0%)           0 (0%)         69m
+  devsecops-a15-netpol-probe  a15-net-client                                            0 (0%)        0 (0%)      0 (0%)           0 (0%)         178m
+  devsecops-a15-netpol-probe  a15-net-server                                            0 (0%)        0 (0%)      0 (0%)           0 (0%)         178m
+  devsecops-a15-netpol-probe  a15-net-untrusted                                         0 (0%)        0 (0%)      0 (0%)           0 (0%)         178m
+  devsecops-a16-autoscaling   a16-probe-workload-7c476dd977-hfx5r                       100m (1%)     500m (6%)   64Mi (0%)        128Mi (1%)     12m
+  kube-system                 calico-kube-controllers-845466664d-kfps7                  0 (0%)        0 (0%)      0 (0%)           0 (0%)         3h4m
+  kube-system                 calico-node-shm4p                                         250m (3%)     0 (0%)      0 (0%)           0 (0%)         3h4m
+  kube-system                 coredns-66bc5c9577-hcpjs                                  100m (1%)     0 (0%)      70Mi (0%)        170Mi (2%)     3h12m
+  kube-system                 coredns-66bc5c9577-pf6qr                                  100m (1%)     0 (0%)      70Mi (0%)        170Mi (2%)     3h12m
+  kube-system                 etcd-a15-security-lab-control-plane                       100m (1%)     0 (0%)      100Mi (1%)       0 (0%)         3h12m
+  kube-system                 kube-apiserver-a15-security-lab-control-plane             250m (3%)     0 (0%)      0 (0%)           0 (0%)         3h12m
+  kube-system                 kube-controller-manager-a15-security-lab-control-plane    200m (2%)     0 (0%)      0 (0%)           0 (0%)         3h12m
+  kube-system                 kube-proxy-dfvct                                          0 (0%)        0 (0%)      0 (0%)           0 (0%)         3h12m
+  kube-system                 kube-scheduler-a15-security-lab-control-plane             100m (1%)     0 (0%)      0 (0%)           0 (0%)         3h12m
+  kube-system                 metrics-server-767bf95dcc-fh64l                           100m (1%)     0 (0%)      200Mi (2%)       0 (0%)         38m
+  local-path-storage          local-path-provisioner-57f858859-mr9tn                    0 (0%)        0 (0%)      0 (0%)           0 (0%)         3h12m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                1300m (16%)  500m (6%)
+  memory             504Mi (6%)   468Mi (5%)
+  ephemeral-storage  0 (0%)       0 (0%)
+  hugepages-1Gi      0 (0%)       0 (0%)
+  hugepages-2Mi      0 (0%)       0 (0%)
+Events:              <none>

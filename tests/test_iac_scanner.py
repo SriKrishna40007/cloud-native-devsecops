@@ -90,7 +90,7 @@ def test_runs_trivy_without_shell(tmp_path, monkeypatch):
         assert command[0] == "trivy"
         assert command[1] == "config"
         assert "--disable-telemetry" in command
-        assert kwargs["shell"] is not True
+        assert kwargs["shell"] is False
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(sample_report()), encoding="utf-8")
         return subprocess.CompletedProcess(command, 0, "", "")

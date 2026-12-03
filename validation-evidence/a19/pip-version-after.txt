@@ -1,0 +1,1 @@
+pip 26.2 from D:\Career-Projects\cloud-native-devsecops\.venv\Lib\site-packages\pip (python 3.13)

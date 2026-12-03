@@ -1,0 +1,13 @@
+NAME                                         READY   STATUS    RESTARTS   AGE     IP             NODE                             NOMINATED NODE   READINESS GATES
+pod/a25-grafana-6f759f6ddf-2mtss             1/1     Running   0          75m     10.240.48.12   a15-security-lab-control-plane   <none>           <none>
+pod/a25-kube-state-metrics-8cfdcc686-z6lbb   1/1     Running   0          75m     10.240.48.15   a15-security-lab-control-plane   <none>           <none>
+pod/a25-prometheus-9455c6648-kc8gb           1/1     Running   0          26m     10.240.48.57   a15-security-lab-control-plane   <none>           <none>
+pod/a25-workload-6f7bf6cd55-9g8l4            1/1     Running   0          3m19s   10.240.48.20   a15-security-lab-control-plane   <none>           <none>
+pod/a25-workload-6f7bf6cd55-djq2l            1/1     Running   0          3m19s   10.240.48.19   a15-security-lab-control-plane   <none>           <none>
+
+NAME                             TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/a25-grafana              ClusterIP   10.241.21.19     <none>        3000/TCP   75m   app=a25-grafana
+service/a25-kube-state-metrics   ClusterIP   10.241.239.107   <none>        8080/TCP   75m   app=a25-kube-state-metrics
+service/a25-prometheus           ClusterIP   10.241.131.81    <none>        9090/TCP   75m   app=a25-prometheus
+service/a25-workload             ClusterIP   10.241.154.163   <none>        8080/TCP   75m   app=a25-workload
+service/a25-workload-metrics     ClusterIP   10.241.105.112   <none>        8080/TCP   37m   app=a25-workload

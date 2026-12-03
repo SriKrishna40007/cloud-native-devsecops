@@ -1,0 +1,53 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: a15-default-deny-all
+  namespace: devsecops-a15-netpol-probe
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: a15-allow-client-egress-to-server
+  namespace: devsecops-a15-netpol-probe
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - a15-net-client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: a15-net-server
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: a15-allow-trusted-client-ingress
+  namespace: devsecops-a15-netpol-probe
+spec:
+  podSelector:
+    matchLabels:
+      app: a15-net-server
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: a15-net-client
+      ports:
+        - protocol: TCP
+          port: 8080

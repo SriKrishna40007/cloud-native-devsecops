@@ -1,0 +1,4 @@
+NAME                                  READY   STATUS    RESTARTS   AGE    IP           NODE             NOMINATED NODE   READINESS GATES
+a24-gitops-workload-7b545dd84-nmh6j   1/1     Running   0          7m8s   10.1.0.153   docker-desktop   <none>           <none>
+a24-gitops-workload-7b545dd84-tgksk   1/1     Running   0          7m4s   10.1.0.154   docker-desktop   <none>           <none>
+a29-prometheus-697fc4d668-dgzpw       1/1     Running   0          2m4s   10.1.0.155   docker-desktop   <none>           <none>

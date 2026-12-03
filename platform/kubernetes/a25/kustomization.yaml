@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: devsecops-a25-observability
+
+resources:
+  - stack.yaml
+
+configMapGenerator:
+  - name: a25-workload-app
+    files:
+      - app.py
+  - name: a25-prometheus-config
+    files:
+      - prometheus.yml=prometheus/prometheus.yml
+      - alert-rules.yml=prometheus/alert-rules.yml
+  - name: a25-grafana-datasources
+    files:
+      - datasources.yaml=grafana/provisioning/datasources.yaml
+  - name: a25-grafana-dashboard-provider
+    files:
+      - dashboards.yaml=grafana/provisioning/dashboards.yaml
+  - name: a25-grafana-dashboard
+    files:
+      - a25-overview.json=grafana/dashboards/a25-overview.json
+
+generatorOptions:
+  disableNameSuffixHash: true

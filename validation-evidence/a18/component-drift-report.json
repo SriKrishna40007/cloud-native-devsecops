@@ -1,0 +1,57 @@
+{
+  "approval_status": "pending-security-review",
+  "baseline_type": "first-observed-inventory",
+  "has_drift": false,
+  "inventories": {
+    "image": {
+      "added": [],
+      "cyclonedx_file": "image.cyclonedx.json",
+      "cyclonedx_package_count": 30,
+      "cyclonedx_spec_version": "1.7",
+      "removed": [],
+      "spdx_file": "image.spdx.json",
+      "spdx_package_count": 31,
+      "spdx_version": "SPDX-2.3",
+      "version_changes": []
+    },
+    "python-development": {
+      "added": [],
+      "cyclonedx_file": "python-dev-environment.cyclonedx.json",
+      "cyclonedx_package_count": 9,
+      "cyclonedx_spec_version": "1.7",
+      "removed": [],
+      "spdx_file": "python-dev-environment.spdx.json",
+      "spdx_package_count": 16,
+      "spdx_version": "SPDX-2.3",
+      "version_changes": []
+    },
+    "source": {
+      "added": [],
+      "cyclonedx_file": "source.cyclonedx.json",
+      "cyclonedx_package_count": 1,
+      "cyclonedx_spec_version": "1.7",
+      "removed": [],
+      "spdx_file": "source.spdx.json",
+      "spdx_package_count": 2,
+      "spdx_version": "SPDX-2.3",
+      "version_changes": []
+    },
+    "trivy-tool": {
+      "added": [],
+      "cyclonedx_file": "trivy-tool.cyclonedx.json",
+      "cyclonedx_package_count": 388,
+      "cyclonedx_spec_version": "1.7",
+      "removed": [],
+      "spdx_file": "trivy-tool.spdx.json",
+      "spdx_package_count": 390,
+      "spdx_version": "SPDX-2.3",
+      "version_changes": []
+    }
+  },
+  "python_environment_validation": {
+    "editable_project_count": 1,
+    "manifest_package_count": 9,
+    "pinned_freeze_package_count": 8,
+    "sbom_pypi_package_count": 9
+  }
+}

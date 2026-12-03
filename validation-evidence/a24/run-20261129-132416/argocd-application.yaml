@@ -1,0 +1,169 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{},"labels":{"security.devsecops/milestone":"A24"},"name":"a24-gitops","namespace":"argocd"},"spec":{"destination":{"namespace":"devsecops-a24-gitops","server":"https://kubernetes.default.svc"},"project":"default","source":{"helm":{"releaseName":"a24-gitops"},"path":"platform/helm/a24-gitops-workload","repoURL":"git://host.docker.internal:9418/a24.git","targetRevision":"main"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true"]}}}
+  creationTimestamp: "2026-11-29T07:25:13Z"
+  generation: 34
+  labels:
+    security.devsecops/milestone: A24
+  name: a24-gitops
+  namespace: argocd
+  resourceVersion: "63875"
+  uid: 0aa13705-d273-4cfe-b0c0-88fef98bd0ac
+spec:
+  destination:
+    namespace: devsecops-a24-gitops
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: a24-gitops
+    path: platform/helm/a24-gitops-workload
+    repoURL: git://host.docker.internal:9418/a24.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-11-29T07:33:18Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-11-29T07:28:44Z"
+    deployedAt: "2026-11-29T07:28:44Z"
+    id: 0
+    initiatedBy:
+      automated: true
+    revision: 5e38df1b7c6435c7bce41fb4a9282229233ea4ef
+    source:
+      helm:
+        releaseName: a24-gitops
+      path: platform/helm/a24-gitops-workload
+      repoURL: git://host.docker.internal:9418/a24.git
+      targetRevision: main
+  - deployStartedAt: "2026-11-29T07:31:52Z"
+    deployedAt: "2026-11-29T07:31:53Z"
+    id: 1
+    initiatedBy:
+      automated: true
+    revision: 550c1ef42704f27c8b1573c89dc04fa713e02751
+    source:
+      helm:
+        releaseName: a24-gitops
+      path: platform/helm/a24-gitops-workload
+      repoURL: git://host.docker.internal:9418/a24.git
+      targetRevision: main
+  - deployStartedAt: "2026-11-29T07:33:11Z"
+    deployedAt: "2026-11-29T07:33:12Z"
+    id: 2
+    initiatedBy:
+      automated: true
+    revision: 80c9875d75a8f50b58a88650ebf7e75dd311aeba
+    source:
+      helm:
+        releaseName: a24-gitops
+      path: platform/helm/a24-gitops-workload
+      repoURL: git://host.docker.internal:9418/a24.git
+      targetRevision: main
+  operationState:
+    finishedAt: "2026-11-29T07:33:12Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        limit: 5
+      sync:
+        prune: true
+        revision: 80c9875d75a8f50b58a88650ebf7e75dd311aeba
+        source:
+          helm:
+            releaseName: a24-gitops
+          path: platform/helm/a24-gitops-workload
+          repoURL: git://host.docker.internal:9418/a24.git
+          targetRevision: main
+        syncOptions:
+        - CreateNamespace=true
+    phase: Succeeded
+    startedAt: "2026-11-29T07:33:11Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: ConfigMap
+        message: configmap/a24-gitops-workload-config unchanged
+        name: a24-gitops-workload-config
+        namespace: devsecops-a24-gitops
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/a24-gitops-workload unchanged
+        name: a24-gitops-workload
+        namespace: devsecops-a24-gitops
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - career-projects/devsecops:a13-alpine-hardened
+        kind: Deployment
+        message: deployment.apps/a24-gitops-workload configured
+        name: a24-gitops-workload
+        namespace: devsecops-a24-gitops
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: 80c9875d75a8f50b58a88650ebf7e75dd311aeba
+      source:
+        helm:
+          releaseName: a24-gitops
+        path: platform/helm/a24-gitops-workload
+        repoURL: git://host.docker.internal:9418/a24.git
+        targetRevision: main
+  reconciledAt: "2026-11-29T07:52:48Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: ConfigMap
+    name: a24-gitops-workload-config
+    namespace: devsecops-a24-gitops
+    status: Synced
+    version: v1
+  - kind: Service
+    name: a24-gitops-workload
+    namespace: devsecops-a24-gitops
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: a24-gitops-workload
+    namespace: devsecops-a24-gitops
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Helm
+  summary:
+    images:
+    - career-projects/devsecops:a13-alpine-hardened
+  sync:
+    comparedTo:
+      destination:
+        namespace: devsecops-a24-gitops
+        server: https://kubernetes.default.svc
+      source:
+        helm:
+          releaseName: a24-gitops
+        path: platform/helm/a24-gitops-workload
+        repoURL: git://host.docker.internal:9418/a24.git
+        targetRevision: main
+    revision: ab3a7975e08172a9578d564d9fbef01be61b55db
+    status: Synced

@@ -1,0 +1,11 @@
+Scanner: pip-audit
+Version:
+pip-audit 2.10.1
+Executable:
+/c/Users/KRISHNA APB/AppData/Local/Programs/Python/Python313/Scripts/pip-audit
+Windows executable path:
+C:\Users\KRISHNA APB\AppData\Local\Programs\Python\Python313\Scripts\pip-audit.exe
+Python:
+Python 3.13.5
+Audit target: requirements.lock
+Invocation: pip-audit --requirement requirements.lock --format json

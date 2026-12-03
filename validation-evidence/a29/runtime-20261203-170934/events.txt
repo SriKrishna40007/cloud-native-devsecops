@@ -1,0 +1,12 @@
+LAST SEEN   TYPE     REASON              OBJECT                                      MESSAGE
+75s         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-6fcc885cd8   Created pod: a24-gitops-workload-6fcc885cd8-njmmt
+75s         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-6fcc885cd8   Created pod: a24-gitops-workload-6fcc885cd8-888vh
+75s         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled up replica set a24-gitops-workload-6fcc885cd8 from 0 to 2
+74s         Normal   Scheduled           pod/a24-gitops-workload-6fcc885cd8-888vh    Successfully assigned devsecops-a29-acceptance/a24-gitops-workload-6fcc885cd8-888vh to docker-desktop
+74s         Normal   Scheduled           pod/a24-gitops-workload-6fcc885cd8-njmmt    Successfully assigned devsecops-a29-acceptance/a24-gitops-workload-6fcc885cd8-njmmt to docker-desktop
+73s         Normal   Pulled              pod/a24-gitops-workload-6fcc885cd8-888vh    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+73s         Normal   Created             pod/a24-gitops-workload-6fcc885cd8-888vh    Created container: workload
+73s         Normal   Pulled              pod/a24-gitops-workload-6fcc885cd8-njmmt    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+73s         Normal   Created             pod/a24-gitops-workload-6fcc885cd8-njmmt    Created container: workload
+72s         Normal   Started             pod/a24-gitops-workload-6fcc885cd8-888vh    Started container workload
+72s         Normal   Started             pod/a24-gitops-workload-6fcc885cd8-njmmt    Started container workload

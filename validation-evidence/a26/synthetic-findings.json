@@ -1,0 +1,277 @@
+{
+  "classification": "synthetic",
+  "finding_count": 7,
+  "findings": [
+    {
+      "attributes": {
+        "actions": [
+          "*"
+        ],
+        "resources": [
+          "arn:example:resource/*"
+        ]
+      },
+      "description": "Wildcard or broadly privileged identity permission",
+      "event_id": "syn-iam-001",
+      "evidence_ref": "fixture://a26/synthetic/iam",
+      "finding_id": "IAM_WILDCARD_PERMISSION:syn-iam-001",
+      "observed_at": "2026-11-29T08:00:00+00:00",
+      "provenance": "synthetic",
+      "rule_id": "IAM_WILDCARD_PERMISSION",
+      "severity": "HIGH",
+      "source": "identity-lab",
+      "synthetic": true
+    },
+    {
+      "attributes": {
+        "ports": [
+          22
+        ],
+        "protocol": "tcp",
+        "source_cidr": "0.0.0.0/0"
+      },
+      "description": "Unrestricted administrative network ingress",
+      "event_id": "syn-network-001",
+      "evidence_ref": "fixture://a26/synthetic/network",
+      "finding_id": "NETWORK_ADMIN_INGRESS:syn-network-001",
+      "observed_at": "2026-11-29T08:01:00+00:00",
+      "provenance": "synthetic",
+      "rule_id": "NETWORK_ADMIN_INGRESS",
+      "severity": "CRITICAL",
+      "source": "network-lab",
+      "synthetic": true
+    },
+    {
+      "attributes": {
+        "encryption_enabled": false,
+        "public_access": true
+      },
+      "description": "Publicly accessible storage",
+      "event_id": "syn-storage-001",
+      "evidence_ref": "fixture://a26/synthetic/storage",
+      "finding_id": "STORAGE_PUBLIC_ACCESS:syn-storage-001",
+      "observed_at": "2026-11-29T08:02:00+00:00",
+      "provenance": "synthetic",
+      "rule_id": "STORAGE_PUBLIC_ACCESS",
+      "severity": "CRITICAL",
+      "source": "storage-lab",
+      "synthetic": true
+    },
+    {
+      "attributes": {
+        "available_replicas": 2,
+        "desired_replicas": 2,
+        "privileged": true
+      },
+      "description": "Privileged Kubernetes workload",
+      "event_id": "syn-k8s-001",
+      "evidence_ref": "fixture://a26/synthetic/kubernetes",
+      "finding_id": "KUBERNETES_PRIVILEGED_WORKLOAD:syn-k8s-001",
+      "observed_at": "2026-11-29T08:03:00+00:00",
+      "provenance": "synthetic",
+      "rule_id": "KUBERNETES_PRIVILEGED_WORKLOAD",
+      "severity": "CRITICAL",
+      "source": "kubernetes-lab",
+      "synthetic": true
+    },
+    {
+      "attributes": {
+        "up": false
+      },
+      "description": "Prometheus workload target is unavailable",
+      "event_id": "syn-prom-001",
+      "evidence_ref": "fixture://a26/synthetic/prometheus",
+      "finding_id": "PROMETHEUS_TARGET_UNAVAILABLE:syn-prom-001",
+      "observed_at": "2026-11-29T08:04:00+00:00",
+      "provenance": "synthetic",
+      "rule_id": "PROMETHEUS_TARGET_UNAVAILABLE",
+      "severity": "HIGH",
+      "source": "prometheus-lab",
+      "synthetic": true
+    },
+    {
+      "attributes": {
+        "http_5xx_ratio": 0.12,
+        "threshold": 0.05
+      },
+      "description": "Application HTTP 5xx error rate exceeds threshold",
+      "event_id": "syn-http-001",
+      "evidence_ref": "fixture://a26/synthetic/http",
+      "finding_id": "HTTP_ERROR_RATE_HIGH:syn-http-001",
+      "observed_at": "2026-11-29T08:05:00+00:00",
+      "provenance": "synthetic",
+      "rule_id": "HTTP_ERROR_RATE_HIGH",
+      "severity": "MEDIUM",
+      "source": "application-lab",
+      "synthetic": true
+    },
+    {
+      "attributes": {
+        "drift_detected": true
+      },
+      "description": "Configuration drift detected",
+      "event_id": "syn-drift-001",
+      "evidence_ref": "fixture://a26/synthetic/drift",
+      "finding_id": "CONFIGURATION_DRIFT:syn-drift-001",
+      "observed_at": "2026-11-29T08:06:00+00:00",
+      "provenance": "synthetic",
+      "rule_id": "CONFIGURATION_DRIFT",
+      "severity": "MEDIUM",
+      "source": "drift-lab",
+      "synthetic": true
+    }
+  ],
+  "investigation": {
+    "finding_count": 7,
+    "incident_count": 7,
+    "incidents": [
+      {
+        "finding_ids": [
+          "HTTP_ERROR_RATE_HIGH:syn-http-001"
+        ],
+        "incident_id": "INC-0001",
+        "recommendations": [
+          "Inspect application errors, dependency health, and recent deployments."
+        ],
+        "severity": "MEDIUM",
+        "source": "application-lab",
+        "timeline": [
+          {
+            "event_id": "syn-http-001",
+            "evidence_ref": "fixture://a26/synthetic/http",
+            "observed_at": "2026-11-29T08:05:00+00:00",
+            "provenance": "synthetic",
+            "rule_id": "HTTP_ERROR_RATE_HIGH"
+          }
+        ],
+        "triage": "Review during the current operational triage cycle."
+      },
+      {
+        "finding_ids": [
+          "CONFIGURATION_DRIFT:syn-drift-001"
+        ],
+        "incident_id": "INC-0002",
+        "recommendations": [
+          "Compare expected and observed state; use the approved drift-remediation workflow."
+        ],
+        "severity": "MEDIUM",
+        "source": "drift-lab",
+        "timeline": [
+          {
+            "event_id": "syn-drift-001",
+            "evidence_ref": "fixture://a26/synthetic/drift",
+            "observed_at": "2026-11-29T08:06:00+00:00",
+            "provenance": "synthetic",
+            "rule_id": "CONFIGURATION_DRIFT"
+          }
+        ],
+        "triage": "Review during the current operational triage cycle."
+      },
+      {
+        "finding_ids": [
+          "IAM_WILDCARD_PERMISSION:syn-iam-001"
+        ],
+        "incident_id": "INC-0003",
+        "recommendations": [
+          "Review the identity grant and replace wildcard permissions with least-privilege scope."
+        ],
+        "severity": "HIGH",
+        "source": "identity-lab",
+        "timeline": [
+          {
+            "event_id": "syn-iam-001",
+            "evidence_ref": "fixture://a26/synthetic/iam",
+            "observed_at": "2026-11-29T08:00:00+00:00",
+            "provenance": "synthetic",
+            "rule_id": "IAM_WILDCARD_PERMISSION"
+          }
+        ],
+        "triage": "Prioritize investigation and validate scope and exposure."
+      },
+      {
+        "finding_ids": [
+          "KUBERNETES_PRIVILEGED_WORKLOAD:syn-k8s-001"
+        ],
+        "incident_id": "INC-0004",
+        "recommendations": [
+          "Remove privileged execution where possible and review required capabilities."
+        ],
+        "severity": "CRITICAL",
+        "source": "kubernetes-lab",
+        "timeline": [
+          {
+            "event_id": "syn-k8s-001",
+            "evidence_ref": "fixture://a26/synthetic/kubernetes",
+            "observed_at": "2026-11-29T08:03:00+00:00",
+            "provenance": "synthetic",
+            "rule_id": "KUBERNETES_PRIVILEGED_WORKLOAD"
+          }
+        ],
+        "triage": "Immediate investigation; contain only through an authorized change process."
+      },
+      {
+        "finding_ids": [
+          "NETWORK_ADMIN_INGRESS:syn-network-001"
+        ],
+        "incident_id": "INC-0005",
+        "recommendations": [
+          "Restrict administrative ingress to explicitly approved trusted source ranges."
+        ],
+        "severity": "CRITICAL",
+        "source": "network-lab",
+        "timeline": [
+          {
+            "event_id": "syn-network-001",
+            "evidence_ref": "fixture://a26/synthetic/network",
+            "observed_at": "2026-11-29T08:01:00+00:00",
+            "provenance": "synthetic",
+            "rule_id": "NETWORK_ADMIN_INGRESS"
+          }
+        ],
+        "triage": "Immediate investigation; contain only through an authorized change process."
+      },
+      {
+        "finding_ids": [
+          "PROMETHEUS_TARGET_UNAVAILABLE:syn-prom-001"
+        ],
+        "incident_id": "INC-0006",
+        "recommendations": [
+          "Inspect target health, service discovery, network policy, and scrape errors."
+        ],
+        "severity": "HIGH",
+        "source": "prometheus-lab",
+        "timeline": [
+          {
+            "event_id": "syn-prom-001",
+            "evidence_ref": "fixture://a26/synthetic/prometheus",
+            "observed_at": "2026-11-29T08:04:00+00:00",
+            "provenance": "synthetic",
+            "rule_id": "PROMETHEUS_TARGET_UNAVAILABLE"
+          }
+        ],
+        "triage": "Prioritize investigation and validate scope and exposure."
+      },
+      {
+        "finding_ids": [
+          "STORAGE_PUBLIC_ACCESS:syn-storage-001"
+        ],
+        "incident_id": "INC-0007",
+        "recommendations": [
+          "Review exposure and disable public access unless formally approved."
+        ],
+        "severity": "CRITICAL",
+        "source": "storage-lab",
+        "timeline": [
+          {
+            "event_id": "syn-storage-001",
+            "evidence_ref": "fixture://a26/synthetic/storage",
+            "observed_at": "2026-11-29T08:02:00+00:00",
+            "provenance": "synthetic",
+            "rule_id": "STORAGE_PUBLIC_ACCESS"
+          }
+        ],
+        "triage": "Immediate investigation; contain only through an authorized change process."
+      }
+    ]
+  }
+}

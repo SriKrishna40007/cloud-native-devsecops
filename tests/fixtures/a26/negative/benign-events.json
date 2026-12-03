@@ -1,0 +1,65 @@
+[
+  {
+    "event_id": "neg-iam-001",
+    "event_type": "IAM_POLICY",
+    "source": "negative-lab",
+    "observed_at": "2026-11-29T09:00:00Z",
+    "evidence_ref": "fixture://a26/negative/iam",
+    "provenance": "synthetic",
+    "attributes": {"actions": ["read"], "resources": ["bucket/reports"]}
+  },
+  {
+    "event_id": "neg-network-001",
+    "event_type": "NETWORK_RULE",
+    "source": "negative-lab",
+    "observed_at": "2026-11-29T09:01:00Z",
+    "evidence_ref": "fixture://a26/negative/network",
+    "provenance": "synthetic",
+    "attributes": {"protocol": "tcp", "ports": [443], "source_cidr": "10.0.0.0/8"}
+  },
+  {
+    "event_id": "neg-storage-001",
+    "event_type": "STORAGE_POLICY",
+    "source": "negative-lab",
+    "observed_at": "2026-11-29T09:02:00Z",
+    "evidence_ref": "fixture://a26/negative/storage",
+    "provenance": "synthetic",
+    "attributes": {"public_access": false, "encryption_enabled": true}
+  },
+  {
+    "event_id": "neg-k8s-001",
+    "event_type": "KUBERNETES_WORKLOAD",
+    "source": "negative-lab",
+    "observed_at": "2026-11-29T09:03:00Z",
+    "evidence_ref": "fixture://a26/negative/kubernetes",
+    "provenance": "synthetic",
+    "attributes": {"privileged": false, "desired_replicas": 2, "available_replicas": 2}
+  },
+  {
+    "event_id": "neg-prom-001",
+    "event_type": "PROMETHEUS_TARGET",
+    "source": "negative-lab",
+    "observed_at": "2026-11-29T09:04:00Z",
+    "evidence_ref": "fixture://a26/negative/prometheus",
+    "provenance": "synthetic",
+    "attributes": {"up": true}
+  },
+  {
+    "event_id": "neg-http-001",
+    "event_type": "APPLICATION_METRICS",
+    "source": "negative-lab",
+    "observed_at": "2026-11-29T09:05:00Z",
+    "evidence_ref": "fixture://a26/negative/http",
+    "provenance": "synthetic",
+    "attributes": {"http_5xx_ratio": 0.01, "threshold": 0.05}
+  },
+  {
+    "event_id": "neg-drift-001",
+    "event_type": "CONFIGURATION_DRIFT",
+    "source": "negative-lab",
+    "observed_at": "2026-11-29T09:06:00Z",
+    "evidence_ref": "fixture://a26/negative/drift",
+    "provenance": "synthetic",
+    "attributes": {"drift_detected": false}
+  }
+]

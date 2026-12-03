@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    open('/app/a14-write-test','w').write('unexpected')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/app/a14-write-test'
+command terminated with exit code 1

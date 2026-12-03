@@ -1,0 +1,45 @@
+apiVersion: v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.240.48.17
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: a15-security-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: a16-probe-workload-7c476dd977-hfx5r
+      namespace: devsecops-a16-autoscaling
+      uid: b412c76b-c52a-41e1-bb59-23bc6df696b0
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-11-28T09:36:31Z"
+    creationTimestamp: "2026-11-28T09:04:02Z"
+    generateName: a16-probe-service-
+    generation: 32
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: a16-probe-service
+    name: a16-probe-service-dbksb
+    namespace: devsecops-a16-autoscaling
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: a16-probe-service
+      uid: 9893eaca-011a-4f1d-9a9f-ec6580c482c9
+    resourceVersion: "15979"
+    uid: afbd2aa4-fd02-40c1-8159-9a833778f202
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

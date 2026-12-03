@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: a16-memory-pressure
+  namespace: devsecops-a16-autoscaling
+  labels:
+    app.kubernetes.io/name: a16-memory-pressure
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 60
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: memory-pressure
+      image: career-projects/devsecops:a13-alpine-hardened
+      imagePullPolicy: Never
+      command:
+        - python
+        - -c
+        - |
+          import time
+          data = bytearray(96 * 1024 * 1024)
+          for offset in range(0, len(data), 4096):
+              data[offset] = 1
+          time.sleep(20)
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          cpu: 25m
+          memory: 16Mi
+        limits:
+          cpu: 250m
+          memory: 32Mi

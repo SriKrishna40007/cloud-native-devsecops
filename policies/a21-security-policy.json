@@ -1,0 +1,21 @@
+{
+  "policy_version": "1.0",
+  "blocking_severities": ["CRITICAL", "HIGH", "UNKNOWN"],
+  "warning_severities": ["MEDIUM", "LOW"],
+  "rules": {
+    "sast": {
+      "engine": "Ruff Bandit-compatible S rules",
+      "finding_severity": "HIGH",
+      "description": "Security-focused Python static analysis; not a full Semgrep or Bandit replacement."
+    },
+    "sca": {
+      "engine": "pip-audit",
+      "unknown_severity_blocks": true,
+      "description": "Audits exact dependencies from requirements.lock. Missing advisory severity is treated as UNKNOWN."
+    },
+    "iac": {
+      "engine": "Trivy config",
+      "description": "Scans OpenTofu configuration and preserves Trivy severity."
+    }
+  }
+}

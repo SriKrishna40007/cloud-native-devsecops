@@ -1,0 +1,6 @@
+Security report: D:\Career-Projects\cloud-native-devsecops\validation-evidence\a21\security-report.json
+Findings: 0
+Blockers: 0
+Warnings: 0
+Scanner errors: 0
+PASS: A21 security policy allows the pipeline.

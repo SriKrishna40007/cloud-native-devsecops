@@ -1,0 +1,44 @@
+LAST SEEN   TYPE      REASON              OBJECT                                        MESSAGE
+9m38s       Normal    Scheduled           pod/a17-recovery-workload-7f4976647c-hknsx    Successfully assigned devsecops-a17-recovery/a17-recovery-workload-7f4976647c-hknsx to a15-security-lab-control-plane
+9m38s       Normal    ScalingReplicaSet   deployment/a17-recovery-workload              Scaled up replica set a17-recovery-workload-7f4976647c from 0 to 2
+9m38s       Normal    SuccessfulCreate    replicaset/a17-recovery-workload-7f4976647c   Created pod: a17-recovery-workload-7f4976647c-hknsx
+9m38s       Normal    SuccessfulCreate    replicaset/a17-recovery-workload-7f4976647c   Created pod: a17-recovery-workload-7f4976647c-hl9xf
+9m38s       Normal    Scheduled           pod/a17-recovery-workload-7f4976647c-hl9xf    Successfully assigned devsecops-a17-recovery/a17-recovery-workload-7f4976647c-hl9xf to a15-security-lab-control-plane
+9m37s       Normal    Started             pod/a17-recovery-workload-7f4976647c-hl9xf    Started container workload
+9m37s       Normal    Created             pod/a17-recovery-workload-7f4976647c-hl9xf    Created container: workload
+9m37s       Normal    Pulled              pod/a17-recovery-workload-7f4976647c-hl9xf    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+9m37s       Normal    Started             pod/a17-recovery-workload-7f4976647c-hknsx    Started container workload
+9m37s       Normal    Created             pod/a17-recovery-workload-7f4976647c-hknsx    Created container: workload
+9m37s       Normal    Pulled              pod/a17-recovery-workload-7f4976647c-hknsx    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+9m36s       Warning   Unhealthy           pod/a17-recovery-workload-7f4976647c-hl9xf    Readiness probe failed: Get "http://10.240.48.22:8080/readyz": dial tcp 10.240.48.22:8080: connect: connection refused
+9m36s       Warning   Unhealthy           pod/a17-recovery-workload-7f4976647c-hknsx    Readiness probe failed: Get "http://10.240.48.23:8080/readyz": dial tcp 10.240.48.23:8080: connect: connection refused
+6m25s       Normal    SuccessfulCreate    replicaset/a17-recovery-workload-7d567f4f66   Created pod: a17-recovery-workload-7d567f4f66-fsts5
+6m25s       Normal    ScalingReplicaSet   deployment/a17-recovery-workload              Scaled up replica set a17-recovery-workload-7d567f4f66 from 0 to 1
+6m25s       Normal    Scheduled           pod/a17-recovery-workload-7d567f4f66-fsts5    Successfully assigned devsecops-a17-recovery/a17-recovery-workload-7d567f4f66-fsts5 to a15-security-lab-control-plane
+6m24s       Normal    Pulled              pod/a17-recovery-workload-7d567f4f66-fsts5    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+6m24s       Normal    Started             pod/a17-recovery-workload-7d567f4f66-fsts5    Started container workload
+6m24s       Normal    Created             pod/a17-recovery-workload-7d567f4f66-fsts5    Created container: workload
+6m23s       Warning   Unhealthy           pod/a17-recovery-workload-7d567f4f66-fsts5    Readiness probe failed: Get "http://10.240.48.24:8080/readyz": dial tcp 10.240.48.24:8080: connect: connection refused
+6m17s       Normal    SuccessfulCreate    replicaset/a17-recovery-workload-7d567f4f66   Created pod: a17-recovery-workload-7d567f4f66-mrwts
+6m17s       Normal    Created             pod/a17-recovery-workload-7d567f4f66-mrwts    Created container: workload
+6m17s       Normal    Pulled              pod/a17-recovery-workload-7d567f4f66-mrwts    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+6m17s       Normal    Scheduled           pod/a17-recovery-workload-7d567f4f66-mrwts    Successfully assigned devsecops-a17-recovery/a17-recovery-workload-7d567f4f66-mrwts to a15-security-lab-control-plane
+6m17s       Normal    ScalingReplicaSet   deployment/a17-recovery-workload              Scaled up replica set a17-recovery-workload-7d567f4f66 from 1 to 2
+6m17s       Normal    SuccessfulDelete    replicaset/a17-recovery-workload-7f4976647c   Deleted pod: a17-recovery-workload-7f4976647c-hl9xf
+6m17s       Normal    Killing             pod/a17-recovery-workload-7f4976647c-hl9xf    Stopping container workload
+6m17s       Normal    ScalingReplicaSet   deployment/a17-recovery-workload              Scaled down replica set a17-recovery-workload-7f4976647c from 2 to 1
+6m16s       Warning   Unhealthy           pod/a17-recovery-workload-7d567f4f66-mrwts    Readiness probe failed: Get "http://10.240.48.25:8080/readyz": dial tcp 10.240.48.25:8080: connect: connection refused
+6m16s       Normal    Started             pod/a17-recovery-workload-7d567f4f66-mrwts    Started container workload
+6m10s       Normal    Killing             pod/a17-recovery-workload-7f4976647c-hknsx    Stopping container workload
+6m10s       Normal    SuccessfulDelete    replicaset/a17-recovery-workload-7f4976647c   Deleted pod: a17-recovery-workload-7f4976647c-hknsx
+6m10s       Normal    ScalingReplicaSet   deployment/a17-recovery-workload              Scaled down replica set a17-recovery-workload-7f4976647c from 1 to 0
+5m31s       Normal    SuccessfulCreate    replicaset/a17-recovery-workload-7b49bd74bb   Created pod: a17-recovery-workload-7b49bd74bb-6p7cc
+5m31s       Normal    Scheduled           pod/a17-recovery-workload-7b49bd74bb-6p7cc    Successfully assigned devsecops-a17-recovery/a17-recovery-workload-7b49bd74bb-6p7cc to a15-security-lab-control-plane
+5m31s       Normal    ScalingReplicaSet   deployment/a17-recovery-workload              Scaled up replica set a17-recovery-workload-7b49bd74bb from 0 to 1
+3m56s       Normal    Created             pod/a17-recovery-workload-7b49bd74bb-6p7cc    Created container: workload
+3m56s       Normal    Pulled              pod/a17-recovery-workload-7b49bd74bb-6p7cc    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+3m56s       Normal    Started             pod/a17-recovery-workload-7b49bd74bb-6p7cc    Started container workload
+3m55s       Warning   Unhealthy           pod/a17-recovery-workload-7b49bd74bb-6p7cc    Readiness probe failed: Get "http://10.240.48.26:8080/readyz": dial tcp 10.240.48.26:8080: connect: connection refused
+3m          Warning   BackOff             pod/a17-recovery-workload-7b49bd74bb-6p7cc    Back-off restarting failed container workload in pod a17-recovery-workload-7b49bd74bb-6p7cc_devsecops-a17-recovery(a8c21e55-ce67-49ab-84a4-20bde908c6a7)
+2m53s       Normal    SuccessfulDelete    replicaset/a17-recovery-workload-7b49bd74bb   Deleted pod: a17-recovery-workload-7b49bd74bb-6p7cc
+2m53s       Normal    ScalingReplicaSet   deployment/a17-recovery-workload              Scaled down replica set a17-recovery-workload-7b49bd74bb from 1 to 0

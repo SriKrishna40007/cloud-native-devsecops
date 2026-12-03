@@ -1,0 +1,6 @@
+NAME: a29-acceptance
+LAST DEPLOYED: Thu Dec  3 17:24:18 2026
+NAMESPACE: devsecops-a29-acceptance
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None

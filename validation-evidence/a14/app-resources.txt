@@ -1,0 +1,16 @@
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                          SELECTOR
+deployment.apps/a14-hardened-workload   1/1     1            1           35m   workload     career-projects/devsecops:a13-alpine-hardened   app.kubernetes.io/name=a14-hardened-workload
+
+NAME                                         READY   STATUS    RESTARTS   AGE   IP           NODE             NOMINATED NODE   READINESS GATES
+pod/a14-hardened-workload-5968d69bf4-whflr   1/1     Running   0          35m   10.1.0.124   docker-desktop   <none>           <none>
+
+NAME                          SECRETS   AGE
+serviceaccount/a14-workload   0         35m
+serviceaccount/default        0         35m
+
+NAME                                            CREATED AT
+role.rbac.authorization.k8s.io/a14-pod-reader   2026-11-28T05:37:40Z
+
+NAME                                                                 ROLE                               AGE   USERS   GROUPS   SERVICEACCOUNTS
+rolebinding.rbac.authorization.k8s.io/a14-pod-reader-binding         Role/a14-pod-reader                35m                    devsecops-a14-observer/a14-observer
+rolebinding.rbac.authorization.k8s.io/a14-service-observer-binding   ClusterRole/a14-service-observer   35m                    devsecops-a14-observer/a14-observer

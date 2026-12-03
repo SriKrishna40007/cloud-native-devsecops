@@ -1,0 +1,9 @@
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                          SELECTOR
+deployment.apps/a24-gitops-workload   2/2     2            2           3d8h   workload     career-projects/devsecops:a13-alpine-hardened   app.kubernetes.io/instance=a24-gitops,app.kubernetes.io/name=a24-gitops-workload
+
+NAME                          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+service/a24-gitops-workload   ClusterIP   10.241.200.150   <none>        8080/TCP   3d8h   app.kubernetes.io/instance=a24-gitops,app.kubernetes.io/name=a24-gitops-workload
+
+NAME                                   DATA   AGE
+configmap/a24-gitops-workload-config   1      3d8h
+configmap/kube-root-ca.crt             1      3d8h

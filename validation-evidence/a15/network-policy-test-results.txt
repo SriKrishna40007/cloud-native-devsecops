@@ -1,0 +1,18 @@
+A15 final network policy test observations
+
+- Trusted client to server TCP 8080: ALLOWED
+- Untrusted client to server TCP 8080: BLOCKED
+- Trusted client to server TCP 8081: BLOCKED
+- Trusted client to external-namespace sink TCP 8080: BLOCKED
+- Untrusted client to external-namespace sink TCP 8080: BLOCKED
+
+Baseline before policy restoration:
+- Client to sink in separate namespace: CONNECTED
+
+Final policy selector:
+- Only a15-net-client is allowed egress to a15-net-server TCP 8080.
+- Server ingress accepts only a15-net-client TCP 8080.
+- Default deny applies to ingress and egress for all pods in the probe namespace.
+
+Enforcement was validated using Calico in the dedicated kind cluster.
+Docker Desktop's cluster did not enforce the tested NetworkPolicy.

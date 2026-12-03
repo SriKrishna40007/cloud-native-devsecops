@@ -1,0 +1,71 @@
+[
+    {
+        "Id": "sha256:f2234af1a3200d068de3d3cb2b0a6fd980fc7023c76eada6fb02424e0f6b9308",
+        "RepoTags": [
+            "career-projects/devsecops:a13-hardened"
+        ],
+        "RepoDigests": [
+            "career-projects/devsecops@sha256:f2234af1a3200d068de3d3cb2b0a6fd980fc7023c76eada6fb02424e0f6b9308"
+        ],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-26T16:03:40.101938431Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 44283317,
+        "GraphDriver": {
+            "Data": null,
+            "Name": "overlayfs"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                "sha256:44c47efe01a11b4195ee9e7ec5f9a2b5d3470b9d598a60e249274490a466289a",
+                "sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e",
+                "sha256:38d5992455ab6eb72ae9048fbf38b995a0158315199c3be290c129bd76b6f69d",
+                "sha256:182da15d9e8bd2241a3390c4cdae965f81d253884597dc842e02f638ed4923c1",
+                "sha256:67d4e1dcfe58cdd6934537079f35c12986bd4618cf11b9c8cca8d11086854b30",
+                "sha256:48a153b2187f3b702ce28153c33b82e64bd71a8667f5f9e86e1b1672374e248a"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-26T16:24:56.460868448Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:f2234af1a3200d068de3d3cb2b0a6fd980fc7023c76eada6fb02424e0f6b9308",
+            "size": 856
+        },
+        "Config": {
+            "ArgsEscaped": true,
+            "Cmd": [
+                "python",
+                "-c",
+                "import devsecops; print('devsecops package', devsecops.__version__, 'ready')"
+            ],
+            "Entrypoint": null,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PYTHONPATH=/app"
+            ],
+            "Labels": {
+                "org.opencontainers.image.description": "Hardened local DevSecOps Python package image",
+                "org.opencontainers.image.title": "Cloud Native DevSecOps",
+                "org.opencontainers.image.version": "0.1.0"
+            },
+            "OnBuild": null,
+            "User": "10001:10001",
+            "Volumes": null,
+            "WorkingDir": "/app"
+        }
+    }
+]

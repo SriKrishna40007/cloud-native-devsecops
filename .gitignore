@@ -46,3 +46,12 @@ reports/
 Thumbs.db
 artifacts/
 *.log
+
+# A15: secret material and local Kubernetes credentials
+secrets*.yaml
+secrets*.yml
+secrets*.json
+*.secret
+*.secret.*
+*.kubeconfig
+kubeconfig*

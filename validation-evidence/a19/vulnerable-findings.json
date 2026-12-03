@@ -1,0 +1,10 @@
+{
+  "findings": [
+    {
+      "package": "sample-vulnerable-package",
+      "version": "1.0.0",
+      "id": "A19-TEST-HIGH",
+      "cvss_score": 8.1
+    }
+  ]
+}

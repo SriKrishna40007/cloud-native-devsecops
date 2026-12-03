@@ -1,0 +1,30 @@
+replicaCount: 2
+
+image:
+  repository: career-projects/devsecops
+  tag: a13-alpine-hardened
+  pullPolicy: Never
+
+app:
+  version: "1.0.0"
+  failMode: "none"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 128Mi
+
+probes:
+  readiness:
+    initialDelaySeconds: 2
+    periodSeconds: 5
+  liveness:
+    initialDelaySeconds: 5
+    periodSeconds: 10

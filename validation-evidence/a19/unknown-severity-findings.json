@@ -1,0 +1,10 @@
+{
+  "findings": [
+    {
+      "package": "sample-untriaged-package",
+      "version": "1.0.0",
+      "id": "A19-TEST-UNKNOWN",
+      "cvss_score": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "code": "S105",
+    "filename": "fixture.py",
+    "location": {"row": 4},
+    "message": "Possible hardcoded password."
+  }
+]

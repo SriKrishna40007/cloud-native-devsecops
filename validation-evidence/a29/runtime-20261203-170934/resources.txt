@@ -1,0 +1,9 @@
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                          SELECTOR
+deployment.apps/a24-gitops-workload   2/2     2            2           10s   workload     career-projects/devsecops:a13-alpine-hardened   app.kubernetes.io/instance=a29-acceptance,app.kubernetes.io/name=a24-gitops-workload
+
+NAME                                       READY   STATUS    RESTARTS   AGE   IP           NODE             NOMINATED NODE   READINESS GATES
+pod/a24-gitops-workload-6fcc885cd8-888vh   1/1     Running   0          10s   10.1.0.151   docker-desktop   <none>           <none>
+pod/a24-gitops-workload-6fcc885cd8-njmmt   1/1     Running   0          10s   10.1.0.152   docker-desktop   <none>           <none>
+
+NAME                          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/a24-gitops-workload   ClusterIP   10.108.168.144   <none>        8080/TCP   10s   app.kubernetes.io/instance=a29-acceptance,app.kubernetes.io/name=a24-gitops-workload

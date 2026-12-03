@@ -1,0 +1,16 @@
+a24-gitops-workload-6fcc885cd8-888vh
+UID: 10001
+GID: 10001
+Non-root: true
+Seccomp: RuntimeDefault
+Automount token: false
+Container security: {"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}
+
+a24-gitops-workload-6fcc885cd8-njmmt
+UID: 10001
+GID: 10001
+Non-root: true
+Seccomp: RuntimeDefault
+Automount token: false
+Container security: {"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}
+

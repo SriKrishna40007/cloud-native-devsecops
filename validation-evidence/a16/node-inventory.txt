@@ -1,0 +1,2 @@
+NAME                             STATUS   ROLES           AGE     VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                     CONTAINER-RUNTIME
+a15-security-lab-control-plane   Ready    control-plane   3h12m   v1.34.11   172.22.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2   containerd://2.3.4

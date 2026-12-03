@@ -1,0 +1,38 @@
+{
+  "uid": "a25-observability",
+  "title": "A25 - Service Observability",
+  "tags": ["career-projects", "a25", "sli"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1, "title": "HTTP request rate",
+      "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(rate(a25_http_requests_total{job=\"a25-workload\"}[5m]))", "legendFormat": "requests/sec"}]
+    },
+    {
+      "id": 2, "title": "HTTP 5xx error ratio",
+      "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "sum(rate(a25_http_requests_total{job=\"a25-workload\",status=~\"5..\"}[5m])) / clamp_min(sum(rate(a25_http_requests_total{job=\"a25-workload\"}[5m])), 0.001)", "legendFormat": "error ratio"}]
+    },
+    {
+      "id": 3, "title": "p95 request latency",
+      "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(a25_http_request_duration_seconds_bucket{job=\"a25-workload\"}[5m])))", "legendFormat": "p95"}]
+    },
+    {
+      "id": 4, "title": "Application readiness",
+      "type": "stat", "gridPos": {"h": 8, "w": 6, "x": 12, "y": 8},
+      "targets": [{"expr": "min(a25_service_ready{job=\"a25-workload\"})", "legendFormat": "ready"}]
+    },
+    {
+      "id": 5, "title": "Available workload replicas",
+      "type": "timeseries", "gridPos": {"h": 8, "w": 6, "x": 18, "y": 8},
+      "targets": [{"expr": "kube_deployment_status_replicas_available{namespace=\"devsecops-a25-observability\",deployment=\"a25-workload\"}", "legendFormat": "available replicas"}]
+    }
+  ]
+}

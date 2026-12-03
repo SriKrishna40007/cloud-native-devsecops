@@ -1,0 +1,14 @@
+Sun Nov 29 06:57:32 UTC 2026
+Python 3.13.5
+pytest 9.1.1
+ruff 0.15.20
+Version: 1.23.0
+Build Commit: 7c0ba9de299900febb624e46c8255fdf97847b12
+Build Timestamp: 2026-11-26T17:33:33Z
+Build Hostname: 
+Go Version: go1.27.4
+Platform: windows/amd64
+Rego Version: v1
+WebAssembly: available
+Conftest: 0.71.1
+OPA: 1.21.1

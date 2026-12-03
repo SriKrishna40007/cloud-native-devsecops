@@ -1,0 +1,58 @@
+{
+  "policy_version": "1.0.0",
+  "milestone": "A23",
+  "engine": "OPA Rego v1",
+  "integration": "Conftest",
+  "blocking_severities": [
+    "CRITICAL",
+    "HIGH"
+  ],
+  "warning_severities": [
+    "MEDIUM",
+    "LOW"
+  ],
+  "rules": [
+    {
+      "id": "A23-K8S-000",
+      "severity": "CRITICAL",
+      "title": "Invalid or containerless workload",
+      "remediation": "Provide a valid pod specification containing at least one regular container."
+    },
+    {
+      "id": "A23-K8S-001",
+      "severity": "CRITICAL",
+      "title": "Privileged container",
+      "remediation": "Disable privileged mode and grant only explicitly required capabilities."
+    },
+    {
+      "id": "A23-K8S-002",
+      "severity": "HIGH",
+      "title": "Root execution not prevented",
+      "remediation": "Set runAsNonRoot: true at the pod or container security context and use a non-zero UID."
+    },
+    {
+      "id": "A23-K8S-003",
+      "severity": "HIGH",
+      "title": "Privilege escalation enabled",
+      "remediation": "Set allowPrivilegeEscalation: false."
+    },
+    {
+      "id": "A23-K8S-004",
+      "severity": "HIGH",
+      "title": "Resource limits missing",
+      "remediation": "Define both CPU and memory limits for every container."
+    },
+    {
+      "id": "A23-K8S-005",
+      "severity": "HIGH",
+      "title": "Host namespace sharing enabled",
+      "remediation": "Disable hostNetwork, hostPID and hostIPC unless an explicitly reviewed exception exists."
+    },
+    {
+      "id": "A23-K8S-006",
+      "severity": "HIGH",
+      "title": "Image is not digest-pinned",
+      "remediation": "Use an immutable image reference containing a verified sha256 digest."
+    }
+  ]
+}

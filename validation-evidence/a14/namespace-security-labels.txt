@@ -1,0 +1,3 @@
+NAME                     STATUS   AGE   LABELS
+devsecops-a14-app        Active   35m   app.kubernetes.io/part-of=cloud-native-devsecops,kubernetes.io/metadata.name=devsecops-a14-app,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+devsecops-a14-observer   Active   35m   app.kubernetes.io/part-of=cloud-native-devsecops,kubernetes.io/metadata.name=devsecops-a14-observer,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted

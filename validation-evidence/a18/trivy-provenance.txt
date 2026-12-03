@@ -1,0 +1,14 @@
+Tool: Trivy
+Version: 0.76.2
+Platform: Windows x86_64
+Executable: artifacts/tools/trivy/trivy.exe
+Archive: artifacts/tools/trivy/trivy_0.76.2_windows-64bit.zip
+
+Executable SHA-256:
+dd07adf881a72b54d1a922191d62fa939938df2155be85a727da93b67b24e617 *artifacts/tools/trivy/trivy.exe
+
+Archive SHA-256:
+691f737a7e5566a673c3a74dab9160552ec32101e953b659e5c77443d16dddb6 *artifacts/tools/trivy/trivy_0.76.2_windows-64bit.zip
+
+Published archive checksum:
+691f737a7e5566a673c3a74dab9160552ec32101e953b659e5c77443d16dddb6  trivy_0.76.2_windows-64bit.zip

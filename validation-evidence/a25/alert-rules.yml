@@ -1,0 +1,56 @@
+groups:
+  - name: a25-service-health
+    rules:
+      - alert: A25WorkloadUnavailable
+        expr: absent(up{job="a25-workload"}) or up{job="a25-workload"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: A25 workload metrics endpoint is unavailable
+
+      - alert: A25ServiceNotReady
+        expr: a25_service_ready{job="a25-workload"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: A25 application is not ready
+
+      - alert: A25HighErrorRate
+        expr: |
+          sum(rate(a25_http_requests_total{job="a25-workload",status=~"5.."}[2m]))
+          /
+          clamp_min(sum(rate(a25_http_requests_total{job="a25-workload"}[2m])), 0.001)
+          > 0.05
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: A25 HTTP error ratio exceeds 5 percent
+
+      - alert: A25HighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(a25_http_request_duration_seconds_bucket{job="a25-workload"}[5m])
+            )
+          ) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: A25 p95 request latency exceeds 500ms
+
+      - alert: A25DeploymentReplicasLow
+        expr: |
+          kube_deployment_status_replicas_available{
+            namespace="devsecops-a25-observability",
+            deployment="a25-workload"
+          } < 2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: A25 workload has fewer than two available replicas

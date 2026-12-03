@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "19"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"a25-workload"},"name":"a25-workload","namespace":"devsecops-a25-observability"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"a25-workload"}},"template":{"metadata":{"labels":{"app":"a25-workload"}},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["python","/opt/a25/app.py"],"env":[{"name":"A25_FAIL_MODE","value":"none"},{"name":"A25_LATENCY_MS","value":"0"}],"image":"career-projects/devsecops:a13-alpine-hardened","imagePullPolicy":"IfNotPresent","livenessProbe":{"httpGet":{"path":"/healthz","port":"http"},"periodSeconds":10},"name":"workload","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":5},"resources":{"limits":{"cpu":"300m","memory":"96Mi"},"requests":{"cpu":"50m","memory":"32Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/opt/a25","name":"app","readOnly":true}]}],"securityContext":{"runAsGroup":10001,"runAsNonRoot":true,"runAsUser":10001,"seccompProfile":{"type":"RuntimeDefault"}},"volumes":[{"configMap":{"defaultMode":292,"name":"a25-workload-app"},"name":"app"}]}}}}
+  creationTimestamp: "2026-11-29T08:43:40Z"
+  generation: 29
+  labels:
+    app: a25-workload
+  name: a25-workload
+  namespace: devsecops-a25-observability
+  resourceVersion: "75790"
+  uid: 437050be-b65d-480c-86e5-7eb10004bb55
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: a25-workload
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-11-29T14:51:05+05:30"
+      labels:
+        app: a25-workload
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - python
+        - /opt/a25/app.py
+        env:
+        - name: A25_FAIL_MODE
+          value: none
+        - name: A25_LATENCY_MS
+          value: "0"
+        image: career-projects/devsecops:a13-alpine-hardened
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: workload
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: http
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 300m
+            memory: 96Mi
+          requests:
+            cpu: 50m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /opt/a25
+          name: app
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 292
+          name: a25-workload-app
+        name: app
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-11-29T08:43:40Z"
+    lastUpdateTime: "2026-11-29T09:51:28Z"
+    message: ReplicaSet "a25-workload-6f7bf6cd55" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-11-29T09:55:39Z"
+    lastUpdateTime: "2026-11-29T09:55:39Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 29
+  readyReplicas: 2
+  replicas: 2
+  updatedReplicas: 2

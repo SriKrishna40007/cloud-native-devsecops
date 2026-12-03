@@ -1,0 +1,12 @@
+NAME                                       READY   STATUS    RESTARTS   AGE   IP             NODE                             NOMINATED NODE   READINESS GATES
+pod/a24-gitops-workload-75c94ffff9-d8qf9   1/1     Running   0          13s   10.240.48.63   a15-security-lab-control-plane   <none>           <none>
+pod/a24-gitops-workload-75c94ffff9-v9hrf   1/1     Running   0          13s   10.240.48.8    a15-security-lab-control-plane   <none>           <none>
+
+NAME                          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/a24-gitops-workload   ClusterIP   10.241.143.246   <none>        8080/TCP   13s   app.kubernetes.io/instance=a24-repro-check,app.kubernetes.io/name=a24-gitops-workload
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                          SELECTOR
+deployment.apps/a24-gitops-workload   2/2     2            2           13s   workload     career-projects/devsecops:a13-alpine-hardened   app.kubernetes.io/instance=a24-repro-check,app.kubernetes.io/name=a24-gitops-workload
+
+NAME                                             DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                                          SELECTOR
+replicaset.apps/a24-gitops-workload-75c94ffff9   2         2         2       13s   workload     career-projects/devsecops:a13-alpine-hardened   app.kubernetes.io/instance=a24-repro-check,app.kubernetes.io/name=a24-gitops-workload,pod-template-hash=75c94ffff9

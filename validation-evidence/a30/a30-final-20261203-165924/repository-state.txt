@@ -1,0 +1,83 @@
+HEAD=0821e819ecc7846201c191645fb3a3f5310fae3d
+BRANCH=main
+ M .gitignore
+ M README.md
+ M pyproject.toml
+ M src/devsecops/iac_scanner.py
+ M src/devsecops/plan_analyzer.py
+ M tests/test_iac_scanner.py
+ M tests/test_plan_analyzer.py
+?? .dockerignore
+?? .github/workflows/tests.yml
+?? docs/A08-SECURE-CONFIGURATION-AND-KEY-MANAGEMENT.md
+?? docs/A09-AUDIT-LOGGING-AND-INVESTIGATION.md
+?? docs/A10-IAM-POLICY-CONDITION-AND-DENY-ANALYSIS.md
+?? docs/A11-PRIVILEGE-ESCALATION-AND-PERMISSION-RISK.md
+?? docs/A12-RBAC-MFA-JIT-ACCESS-CONTROL.md
+?? docs/A13-DOCKER-HARDENING.md
+?? docs/A14-KUBERNETES-RBAC-AND-WORKLOAD-SECURITY.md
+?? docs/A15-NETWORK-POLICIES-AND-SECRET-HANDLING.md
+?? docs/A16-PROBES-RESOURCE-LIMITS-AND-AUTOSCALING.md
+?? docs/A17-ROLLOUT-ROLLBACK-AND-RECOVERY.md
+?? docs/A18-SBOM-GENERATION.md
+?? docs/A19-DEPENDENCY-VERIFICATION.md
+?? docs/A20-PROVENANCE-AND-IMAGE-SIGNING.md
+?? docs/A21-SAST-SCA-AND-IAC-CI-CHECKS.md
+?? docs/A22-CONTAINER-IMAGE-SECURITY-AND-PROVENANCE-GATES.md
+?? docs/A23-POLICY-AS-CODE.md
+?? docs/A24-GITOPS-AND-REPRODUCIBLE-DEPLOYMENT.md
+?? docs/A25-MONITORING-AND-OBSERVABILITY.md
+?? docs/A26-DETECTION-AND-INVESTIGATION.md
+?? platform/docker/Dockerfile
+?? platform/docker/Dockerfile.alpine-candidate
+?? platform/docker/fixtures/
+?? platform/gitops/
+?? platform/helm/a24-gitops-workload/
+?? platform/kubernetes/a14/
+?? platform/kubernetes/a15/
+?? platform/kubernetes/a16/
+?? platform/kubernetes/a17/
+?? platform/kubernetes/a25/
+?? policies/a21-security-policy.json
+?? policies/a22-image-security-policy.json
+?? policies/a23/
+?? requirements.lock
+?? scripts/a20_provenance.py
+?? scripts/a21_security_pipeline.py
+?? scripts/a22_image_security_pipeline.py
+?? scripts/a23_policy_gate.py
+?? scripts/detect_security_events.py
+?? scripts/validate_a13.sh
+?? scripts/validate_a13_alpine.sh
+?? scripts/validate_a14.sh
+?? scripts/validate_a24.sh
+?? scripts/validate_a25.sh
+?? scripts/validate_sbom.py
+?? scripts/verify_dependencies.py
+?? src/devsecops/access_control.py
+?? src/devsecops/audit.py
+?? src/devsecops/detection.py
+?? src/devsecops/iam_policy.py
+?? src/devsecops/investigation.py
+?? src/devsecops/secure_config.py
+?? tests/fixtures/a21/
+?? tests/fixtures/a22/
+?? tests/fixtures/a23/
+?? tests/fixtures/a26/
+?? tests/test_a20_provenance.py
+?? tests/test_a21_security_pipeline.py
+?? tests/test_a22_image_security_pipeline.py
+?? tests/test_a23_policy_gate.py
+?? tests/test_a25_observability.py
+?? tests/test_access_control.py
+?? tests/test_audit.py
+?? tests/test_container_hardening.py
+?? tests/test_dependency_verification.py
+?? tests/test_detection.py
+?? tests/test_iam_policy.py
+?? tests/test_investigation.py
+?? tests/test_kubernetes_a14.py
+?? tests/test_sbom_validation.py
+?? tests/test_secure_config.py
+?? tests/test_workflow_integration.py
+?? validation-evidence/

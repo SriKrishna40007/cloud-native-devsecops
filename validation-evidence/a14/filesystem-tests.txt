@@ -1,0 +1,2 @@
+tmp writable; service-account token absent
+PASS: application filesystem is read-only

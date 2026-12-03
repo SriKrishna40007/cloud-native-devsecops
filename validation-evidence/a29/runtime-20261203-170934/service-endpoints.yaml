@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Endpoints
+metadata:
+  annotations:
+    endpoints.kubernetes.io/last-change-trigger-time: "2026-12-03T11:39:41Z"
+  creationTimestamp: "2026-12-03T11:39:36Z"
+  labels:
+    app.kubernetes.io/instance: a29-acceptance
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: a24-gitops-workload
+    app.kubernetes.io/version: 1.0.0
+    endpoints.kubernetes.io/managed-by: endpoint-controller
+    helm.sh/chart: a24-gitops-workload-1.0.0
+    security.devsecops/milestone: A24
+  name: a24-gitops-workload
+  namespace: devsecops-a29-acceptance
+  resourceVersion: "473503"
+  uid: 468a9ebe-12cb-4338-8316-eddb642e664a
+subsets:
+- addresses:
+  - ip: 10.1.0.151
+    nodeName: docker-desktop
+    targetRef:
+      kind: Pod
+      name: a24-gitops-workload-6fcc885cd8-888vh
+      namespace: devsecops-a29-acceptance
+      uid: 1cc9c47f-ee55-46b1-885b-8a611b868a88
+  - ip: 10.1.0.152
+    nodeName: docker-desktop
+    targetRef:
+      kind: Pod
+      name: a24-gitops-workload-6fcc885cd8-njmmt
+      namespace: devsecops-a29-acceptance
+      uid: dd49cd48-4ea2-4c17-9ffd-9b030047a41a
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP

@@ -1,0 +1,77 @@
+LAST SEEN   TYPE     REASON              OBJECT                                      MESSAGE
+36m         Normal   Scheduled           pod/a24-gitops-workload-574d4447b6-r69l9    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-574d4447b6-r69l9 to a15-security-lab-control-plane
+36m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-574d4447b6   Created pod: a24-gitops-workload-574d4447b6-rhfr4
+36m         Normal   Scheduled           pod/a24-gitops-workload-574d4447b6-rhfr4    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-574d4447b6-rhfr4 to a15-security-lab-control-plane
+36m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled up replica set a24-gitops-workload-574d4447b6 from 0 to 2
+36m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-574d4447b6   Created pod: a24-gitops-workload-574d4447b6-r69l9
+36m         Normal   Created             pod/a24-gitops-workload-574d4447b6-rhfr4    Created container: workload
+36m         Normal   Started             pod/a24-gitops-workload-574d4447b6-r69l9    Started container workload
+36m         Normal   Created             pod/a24-gitops-workload-574d4447b6-r69l9    Created container: workload
+36m         Normal   Pulled              pod/a24-gitops-workload-574d4447b6-r69l9    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+36m         Normal   Pulled              pod/a24-gitops-workload-574d4447b6-rhfr4    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+36m         Normal   Started             pod/a24-gitops-workload-574d4447b6-rhfr4    Started container workload
+29m         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-574d4447b6   Deleted pod: a24-gitops-workload-574d4447b6-rhfr4
+29m         Normal   Killing             pod/a24-gitops-workload-574d4447b6-rhfr4    Stopping container workload
+27m         Normal   Scheduled           pod/a24-gitops-workload-574d4447b6-lqlbn    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-574d4447b6-lqlbn to a15-security-lab-control-plane
+27m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-574d4447b6   Created pod: a24-gitops-workload-574d4447b6-lqlbn
+27m         Normal   Pulled              pod/a24-gitops-workload-574d4447b6-lqlbn    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+27m         Normal   Started             pod/a24-gitops-workload-574d4447b6-lqlbn    Started container workload
+27m         Normal   Created             pod/a24-gitops-workload-574d4447b6-lqlbn    Created container: workload
+23m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled up replica set a24-gitops-workload-64c8bccf99 from 0 to 1
+23m         Normal   Scheduled           pod/a24-gitops-workload-574d4447b6-m8qmx    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-574d4447b6-m8qmx to a15-security-lab-control-plane
+23m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-64c8bccf99   Created pod: a24-gitops-workload-64c8bccf99-5b7wp
+23m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-574d4447b6   Created pod: a24-gitops-workload-574d4447b6-m8qmx
+23m         Normal   Scheduled           pod/a24-gitops-workload-64c8bccf99-5b7wp    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-64c8bccf99-5b7wp to a15-security-lab-control-plane
+23m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled up replica set a24-gitops-workload-574d4447b6 from 2 to 3
+23m         Normal   Started             pod/a24-gitops-workload-574d4447b6-m8qmx    Started container workload
+23m         Normal   Pulled              pod/a24-gitops-workload-64c8bccf99-5b7wp    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+23m         Normal   Created             pod/a24-gitops-workload-574d4447b6-m8qmx    Created container: workload
+23m         Normal   Pulled              pod/a24-gitops-workload-574d4447b6-m8qmx    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+23m         Normal   Started             pod/a24-gitops-workload-64c8bccf99-5b7wp    Started container workload
+23m         Normal   Created             pod/a24-gitops-workload-64c8bccf99-5b7wp    Created container: workload
+23m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-64c8bccf99   Created pod: a24-gitops-workload-64c8bccf99-rfcwp
+23m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled down replica set a24-gitops-workload-574d4447b6 from 3 to 2
+23m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled up replica set a24-gitops-workload-64c8bccf99 from 1 to 2
+23m         Normal   Scheduled           pod/a24-gitops-workload-64c8bccf99-rfcwp    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-64c8bccf99-rfcwp to a15-security-lab-control-plane
+23m         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-574d4447b6   Deleted pod: a24-gitops-workload-574d4447b6-m8qmx
+23m         Normal   Started             pod/a24-gitops-workload-64c8bccf99-rfcwp    Started container workload
+23m         Normal   Created             pod/a24-gitops-workload-64c8bccf99-rfcwp    Created container: workload
+23m         Normal   Pulled              pod/a24-gitops-workload-64c8bccf99-rfcwp    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+23m         Normal   Killing             pod/a24-gitops-workload-574d4447b6-m8qmx    Stopping container workload
+23m         Normal   Scheduled           pod/a24-gitops-workload-64c8bccf99-trmhg    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-64c8bccf99-trmhg to a15-security-lab-control-plane
+23m         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-574d4447b6   Deleted pod: a24-gitops-workload-574d4447b6-lqlbn
+23m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-64c8bccf99   Created pod: a24-gitops-workload-64c8bccf99-trmhg
+23m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled up replica set a24-gitops-workload-64c8bccf99 from 2 to 3
+23m         Normal   Killing             pod/a24-gitops-workload-574d4447b6-lqlbn    Stopping container workload
+23m         Normal   Started             pod/a24-gitops-workload-64c8bccf99-trmhg    Started container workload
+23m         Normal   Pulled              pod/a24-gitops-workload-64c8bccf99-trmhg    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+23m         Normal   Created             pod/a24-gitops-workload-64c8bccf99-trmhg    Created container: workload
+23m         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-574d4447b6   Deleted pod: a24-gitops-workload-574d4447b6-r69l9
+23m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled down replica set a24-gitops-workload-574d4447b6 from 1 to 0
+23m         Normal   Killing             pod/a24-gitops-workload-574d4447b6-r69l9    Stopping container workload
+22m         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-64c8bccf99   Deleted pod: a24-gitops-workload-64c8bccf99-rfcwp
+22m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-574d4447b6   Created pod: a24-gitops-workload-574d4447b6-8zp5d
+22m         Normal   Scheduled           pod/a24-gitops-workload-574d4447b6-8zp5d    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-574d4447b6-8zp5d to a15-security-lab-control-plane
+22m         Normal   Killing             pod/a24-gitops-workload-64c8bccf99-rfcwp    Stopping container workload
+22m         Normal   Pulled              pod/a24-gitops-workload-574d4447b6-8zp5d    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+22m         Normal   Started             pod/a24-gitops-workload-574d4447b6-8zp5d    Started container workload
+22m         Normal   Created             pod/a24-gitops-workload-574d4447b6-8zp5d    Created container: workload
+22m         Normal   Scheduled           pod/a24-gitops-workload-574d4447b6-m5qxd    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-574d4447b6-m5qxd to a15-security-lab-control-plane
+22m         Normal   Killing             pod/a24-gitops-workload-64c8bccf99-5b7wp    Stopping container workload
+22m         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-64c8bccf99   Deleted pod: a24-gitops-workload-64c8bccf99-5b7wp
+22m         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-574d4447b6   Created pod: a24-gitops-workload-574d4447b6-m5qxd
+22m         Normal   Pulled              pod/a24-gitops-workload-574d4447b6-m5qxd    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+22m         Normal   Created             pod/a24-gitops-workload-574d4447b6-m5qxd    Created container: workload
+22m         Normal   Started             pod/a24-gitops-workload-574d4447b6-m5qxd    Started container workload
+22m         Normal   Killing             pod/a24-gitops-workload-64c8bccf99-trmhg    Stopping container workload
+22m         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              (combined from similar events): Scaled down replica set a24-gitops-workload-64c8bccf99 from 1 to 0
+22m         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-64c8bccf99   Deleted pod: a24-gitops-workload-64c8bccf99-trmhg
+12s         Normal   Killing             pod/a24-gitops-workload-574d4447b6-8zp5d    Stopping container workload
+12s         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled down replica set a24-gitops-workload-574d4447b6 from 2 to 1
+12s         Normal   SuccessfulDelete    replicaset/a24-gitops-workload-574d4447b6   Deleted pod: a24-gitops-workload-574d4447b6-8zp5d
+11s         Normal   ScalingReplicaSet   deployment/a24-gitops-workload              Scaled up replica set a24-gitops-workload-574d4447b6 from 1 to 2
+11s         Normal   SuccessfulCreate    replicaset/a24-gitops-workload-574d4447b6   Created pod: a24-gitops-workload-574d4447b6-dn7bz
+11s         Normal   Scheduled           pod/a24-gitops-workload-574d4447b6-dn7bz    Successfully assigned devsecops-a24-gitops/a24-gitops-workload-574d4447b6-dn7bz to a15-security-lab-control-plane
+10s         Normal   Pulled              pod/a24-gitops-workload-574d4447b6-dn7bz    Container image "career-projects/devsecops:a13-alpine-hardened" already present on machine
+10s         Normal   Created             pod/a24-gitops-workload-574d4447b6-dn7bz    Created container: workload
+10s         Normal   Started             pod/a24-gitops-workload-574d4447b6-dn7bz    Started container workload

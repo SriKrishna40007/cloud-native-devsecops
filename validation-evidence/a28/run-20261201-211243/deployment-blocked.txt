@@ -1,0 +1,6 @@
+Policy decision: BLOCKED
+Gate exit code: 1
+Deployment action: NOT EXECUTED
+Illustrative next stage: helm upgrade --install
+Reason: CRITICAL/HIGH policy findings.
+Scope: local deployment-stage gate demonstration; no admission webhook claimed.

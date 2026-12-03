@@ -1,0 +1,29 @@
+Python 3.13.5
+pytest 9.2.0
+ruff 0.15.22
+Docker version 28.5.1, build e180ab8
+Version: 0.76.2
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-11-28 01:04:49.651015735 +0000 UTC
+  NextUpdate: 2026-11-29 01:04:49.651015475 +0000 UTC
+  DownloadedAt: 2026-11-28 04:59:09.0520603 +0000 UTC
+Check Bundle:
+  Digest: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058
+  DownloadedAt: 2026-11-28 05:01:11.0757145 +0000 UTC
+  ______   ______        _______. __    _______ .__   __.
+ /      | /  __  \      /       ||  |  /  _____||  \ |  |
+|  ,----'|  |  |  |    |   (----`|  | |  |  __  |   \|  |
+|  |     |  |  |  |     \   \    |  | |  | |_ | |  . `  |
+|  `----.|  `--'  | .----)   |   |  | |  |__| | |  |\   |
+ \______| \______/  |_______/    |__|  \______| |__| \__|
+cosign: A tool for Container Signing, Verification and Storage in an OCI registry
+
+GitVersion:    v3.1.6
+GitCommit:     252f10a80ba871152a12e5ee324ad1e02c85d079
+GitTreeState:  clean
+BuildDate:     2026-11-25T21:32:12Z
+GoVersion:     go1.27.3
+Compiler:      gc
+Platform:      windows/amd64
+

@@ -1,0 +1,35 @@
+ M .gitignore
+ M src/devsecops/plan_analyzer.py
+ M tests/test_plan_analyzer.py
+?? .dockerignore
+?? docs/A08-SECURE-CONFIGURATION-AND-KEY-MANAGEMENT.md
+?? docs/A09-AUDIT-LOGGING-AND-INVESTIGATION.md
+?? docs/A10-IAM-POLICY-CONDITION-AND-DENY-ANALYSIS.md
+?? docs/A11-PRIVILEGE-ESCALATION-AND-PERMISSION-RISK.md
+?? docs/A12-RBAC-MFA-JIT-ACCESS-CONTROL.md
+?? docs/A13-DOCKER-HARDENING.md
+?? docs/A14-KUBERNETES-RBAC-AND-WORKLOAD-SECURITY.md
+?? docs/A15-NETWORK-POLICIES-AND-SECRET-HANDLING.md
+?? docs/A16-PROBES-RESOURCE-LIMITS-AND-AUTOSCALING.md
+?? docs/A17-ROLLOUT-ROLLBACK-AND-RECOVERY.md
+?? platform/docker/Dockerfile
+?? platform/docker/Dockerfile.alpine-candidate
+?? platform/docker/fixtures/
+?? platform/kubernetes/a14/
+?? platform/kubernetes/a15/
+?? platform/kubernetes/a16/
+?? platform/kubernetes/a17/
+?? scripts/validate_a13.sh
+?? scripts/validate_a13_alpine.sh
+?? scripts/validate_a14.sh
+?? src/devsecops/access_control.py
+?? src/devsecops/audit.py
+?? src/devsecops/iam_policy.py
+?? src/devsecops/secure_config.py
+?? tests/test_access_control.py
+?? tests/test_audit.py
+?? tests/test_container_hardening.py
+?? tests/test_iam_policy.py
+?? tests/test_kubernetes_a14.py
+?? tests/test_secure_config.py
+?? validation-evidence/

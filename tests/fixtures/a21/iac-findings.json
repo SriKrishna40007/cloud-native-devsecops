@@ -1,0 +1,21 @@
+{
+  "Results": [
+    {
+      "Target": "fixture/main.tf",
+      "Misconfigurations": [
+        {
+          "ID": "AVD-A21-TEST-001",
+          "Severity": "HIGH",
+          "Title": "Synthetic public exposure",
+          "Message": "A synthetic resource is publicly exposed.",
+          "Resolution": "Restrict access to approved networks.",
+          "CauseMetadata": {
+            "Resource": "synthetic_resource.example",
+            "StartLine": 8,
+            "EndLine": 12
+          }
+        }
+      ]
+    }
+  ]
+}

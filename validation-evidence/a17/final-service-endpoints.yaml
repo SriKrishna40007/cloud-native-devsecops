@@ -1,0 +1,85 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"a17-recovery-service","namespace":"devsecops-a17-recovery"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":"http"}],"selector":{"app.kubernetes.io/name":"a17-recovery-workload"}}}
+    creationTimestamp: "2026-11-28T10:18:48Z"
+    name: a17-recovery-service
+    namespace: devsecops-a17-recovery
+    resourceVersion: "19391"
+    uid: f5eca1ae-8158-46a7-8aa5-1b1497386bbc
+  spec:
+    clusterIP: 10.241.75.62
+    clusterIPs:
+    - 10.241.75.62
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/name: a17-recovery-workload
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.240.48.24
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: a15-security-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: a17-recovery-workload-7d567f4f66-fsts5
+      namespace: devsecops-a17-recovery
+      uid: bcbcaae2-f3e6-476b-8148-91c3420820ff
+  - addresses:
+    - 10.240.48.25
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: a15-security-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: a17-recovery-workload-7d567f4f66-mrwts
+      namespace: devsecops-a17-recovery
+      uid: ca98b5a8-fd0d-4820-9d2f-88822589ffa4
+  kind: EndpointSlice
+  metadata:
+    creationTimestamp: "2026-11-28T10:18:48Z"
+    generateName: a17-recovery-service-
+    generation: 16
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: a17-recovery-service
+    name: a17-recovery-service-rgmhx
+    namespace: devsecops-a17-recovery
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: a17-recovery-service
+      uid: f5eca1ae-8158-46a7-8aa5-1b1497386bbc
+    resourceVersion: "20175"
+    uid: 62af5786-252b-47b4-80b2-3a0bcade6c47
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

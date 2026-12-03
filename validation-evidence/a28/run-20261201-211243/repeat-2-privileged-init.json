@@ -1,0 +1,49 @@
+{
+  "milestone": "A23",
+  "release_allowed": false,
+  "status": "BLOCKED",
+  "counts": {
+    "CRITICAL": 1,
+    "HIGH": 4,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "findings": [
+    {
+      "file": "tests\\fixtures\\a23\\privileged-init-container.yaml",
+      "rule_id": "A23-K8S-001",
+      "severity": "CRITICAL",
+      "message": "[A23-K8S-001] Container \"initialization\" runs in privileged mode.",
+      "remediation": "Disable privileged mode and grant only explicitly required capabilities."
+    },
+    {
+      "file": "tests\\fixtures\\a23\\privileged-init-container.yaml",
+      "rule_id": "A23-K8S-002",
+      "severity": "HIGH",
+      "message": "[A23-K8S-002] Container \"initialization\" does not enforce non-root execution.",
+      "remediation": "Set runAsNonRoot: true at the pod or container security context and use a non-zero UID."
+    },
+    {
+      "file": "tests\\fixtures\\a23\\privileged-init-container.yaml",
+      "rule_id": "A23-K8S-003",
+      "severity": "HIGH",
+      "message": "[A23-K8S-003] Container \"initialization\" permits privilege escalation.",
+      "remediation": "Set allowPrivilegeEscalation: false."
+    },
+    {
+      "file": "tests\\fixtures\\a23\\privileged-init-container.yaml",
+      "rule_id": "A23-K8S-004",
+      "severity": "HIGH",
+      "message": "[A23-K8S-004] Container \"initialization\" is missing its CPU limit.",
+      "remediation": "Define both CPU and memory limits for every container."
+    },
+    {
+      "file": "tests\\fixtures\\a23\\privileged-init-container.yaml",
+      "rule_id": "A23-K8S-004",
+      "severity": "HIGH",
+      "message": "[A23-K8S-004] Container \"initialization\" is missing its memory limit.",
+      "remediation": "Define both CPU and memory limits for every container."
+    }
+  ],
+  "errors": []
+}

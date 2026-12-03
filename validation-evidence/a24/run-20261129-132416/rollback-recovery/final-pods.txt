@@ -1,0 +1,3 @@
+NAME                                   READY   STATUS    RESTARTS   AGE   IP             NODE                             NOMINATED NODE   READINESS GATES
+a24-gitops-workload-574d4447b6-dn7bz   1/1     Running   0          93s   10.240.48.62   a15-security-lab-control-plane   <none>           <none>
+a24-gitops-workload-574d4447b6-m5qxd   1/1     Running   0          23m   10.240.48.61   a15-security-lab-control-plane   <none>           <none>

@@ -1,0 +1,1 @@
+deployment.apps/a24-gitops-workload scaled

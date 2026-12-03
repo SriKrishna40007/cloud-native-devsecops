@@ -1,0 +1,610 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    milestone: A25
+    project: career-projects
+  name: devsecops-a25-observability
+---
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  name: a25-kube-state-metrics
+  namespace: devsecops-a25-observability
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: a25-prometheus
+  namespace: devsecops-a25-observability
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: a25-prometheus-discovery
+  namespace: devsecops-a25-observability
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: a25-kube-state-metrics
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - nodes
+  - namespaces
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  - statefulsets
+  - daemonsets
+  verbs:
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: a25-prometheus-discovery
+  namespace: devsecops-a25-observability
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: a25-prometheus-discovery
+subjects:
+- kind: ServiceAccount
+  name: a25-prometheus
+  namespace: devsecops-a25-observability
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: a25-kube-state-metrics
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: a25-kube-state-metrics
+subjects:
+- kind: ServiceAccount
+  name: a25-kube-state-metrics
+  namespace: devsecops-a25-observability
+---
+apiVersion: v1
+data:
+  a25-overview.json: |
+    {
+      "uid": "a25-observability",
+      "title": "A25 - Service Observability",
+      "tags": ["career-projects", "a25", "sli"],
+      "timezone": "browser",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "15s",
+      "time": {"from": "now-1h", "to": "now"},
+      "panels": [
+        {
+          "id": 1, "title": "HTTP request rate",
+          "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+          "targets": [{"expr": "sum(rate(a25_http_requests_total{job=\"a25-workload\"}[5m]))", "legendFormat": "requests/sec"}]
+        },
+        {
+          "id": 2, "title": "HTTP 5xx error ratio",
+          "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+          "targets": [{"expr": "sum(rate(a25_http_requests_total{job=\"a25-workload\",status=~\"5..\"}[5m])) / clamp_min(sum(rate(a25_http_requests_total{job=\"a25-workload\"}[5m])), 0.001)", "legendFormat": "error ratio"}]
+        },
+        {
+          "id": 3, "title": "p95 request latency",
+          "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+          "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+          "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(a25_http_request_duration_seconds_bucket{job=\"a25-workload\"}[5m])))", "legendFormat": "p95"}]
+        },
+        {
+          "id": 4, "title": "Application readiness",
+          "type": "stat", "gridPos": {"h": 8, "w": 6, "x": 12, "y": 8},
+          "targets": [{"expr": "min(a25_service_ready{job=\"a25-workload\"})", "legendFormat": "ready"}]
+        },
+        {
+          "id": 5, "title": "Available workload replicas",
+          "type": "timeseries", "gridPos": {"h": 8, "w": 6, "x": 18, "y": 8},
+          "targets": [{"expr": "kube_deployment_status_replicas_available{namespace=\"devsecops-a25-observability\",deployment=\"a25-workload\"}", "legendFormat": "available replicas"}]
+        }
+      ]
+    }
+kind: ConfigMap
+metadata:
+  name: a25-grafana-dashboard
+  namespace: devsecops-a25-observability
+---
+apiVersion: v1
+data:
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: A25
+        orgId: 1
+        folder: Career Projects
+        type: file
+        disableDeletion: true
+        editable: false
+        options:
+          path: /var/lib/grafana/dashboards
+kind: ConfigMap
+metadata:
+  name: a25-grafana-dashboard-provider
+  namespace: devsecops-a25-observability
+---
+apiVersion: v1
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        uid: prometheus
+        type: prometheus
+        access: proxy
+        url: http://a25-prometheus:9090
+        isDefault: true
+        editable: false
+kind: ConfigMap
+metadata:
+  name: a25-grafana-datasources
+  namespace: devsecops-a25-observability
+---
+apiVersion: v1
+data:
+  alert-rules.yml: "groups:\r\n  - name: a25-service-health\r\n    rules:\r\n      -
+    alert: A25WorkloadUnavailable\r\n        expr: absent(up{job=\"a25-workload\"})
+    or up{job=\"a25-workload\"} == 0\r\n        for: 1m\r\n        labels:\r\n          severity:
+    critical\r\n        annotations:\r\n          summary: A25 workload metrics endpoint
+    is unavailable\r\n\r\n      - alert: A25ServiceNotReady\r\n        expr: a25_service_ready{job=\"a25-workload\"}
+    == 0\r\n        for: 30s\r\n        labels:\r\n          severity: critical\r\n
+    \       annotations:\r\n          summary: A25 application is not ready\r\n\r\n
+    \     - alert: A25HighErrorRate\r\n        expr: |\r\n          sum(rate(a25_http_requests_total{job=\"a25-workload\",status=~\"5..\"}[2m]))\r\n
+    \         /\r\n          clamp_min(sum(rate(a25_http_requests_total{job=\"a25-workload\"}[2m])),
+    0.001)\r\n          > 0.05\r\n        for: 30s\r\n        labels:\r\n          severity:
+    warning\r\n        annotations:\r\n          summary: A25 HTTP error ratio exceeds
+    5 percent\r\n\r\n      - alert: A25HighP95Latency\r\n        expr: |\r\n          histogram_quantile(\r\n
+    \           0.95,\r\n            sum by (le) (\r\n              rate(a25_http_request_duration_seconds_bucket{job=\"a25-workload\"}[5m])\r\n
+    \           )\r\n          ) > 0.5\r\n        for: 2m\r\n        labels:\r\n          severity:
+    warning\r\n        annotations:\r\n          summary: A25 p95 request latency
+    exceeds 500ms\r\n\r\n      - alert: A25DeploymentReplicasLow\r\n        expr:
+    |\r\n          kube_deployment_status_replicas_available{\r\n            namespace=\"devsecops-a25-observability\",\r\n
+    \           deployment=\"a25-workload\"\r\n          } < 2\r\n        for: 1m\r\n
+    \       labels:\r\n          severity: warning\r\n        annotations:\r\n          summary:
+    A25 workload has fewer than two available replicas\r\n"
+  prometheus.yml: "global:\r\n  scrape_interval: 15s\r\n  evaluation_interval: 15s\r\n
+    \ external_labels:\r\n    project: career-projects\r\n    milestone: A25\r\n\r\nrule_files:\r\n
+    \ - /etc/prometheus/alert-rules.yml\r\n\r\nscrape_configs:\r\n  - job_name: prometheus\r\n
+    \   static_configs:\r\n      - targets: [\"localhost:9090\"]\r\n\r\n  - job_name:
+    a25-workload\r\n    metrics_path: /metrics\r\n    kubernetes_sd_configs:\r\n      -
+    role: pod\r\n        namespaces:\r\n          names:\r\n            - devsecops-a25-observability\r\n
+    \   relabel_configs:\r\n      - source_labels: [__meta_kubernetes_pod_label_app]\r\n
+    \       action: keep\r\n        regex: a25-workload\r\n      - source_labels:
+    [__meta_kubernetes_pod_container_port_name]\r\n        action: keep\r\n        regex:
+    http\r\n      - source_labels: [__meta_kubernetes_pod_name]\r\n        target_label:
+    pod\r\n      - source_labels: [__meta_kubernetes_namespace]\r\n        target_label:
+    namespace\r\n\r\n  - job_name: kube-state-metrics\r\n    static_configs:\r\n      -
+    targets: [\"a25-kube-state-metrics:8080\"]\r\n"
+kind: ConfigMap
+metadata:
+  name: a25-prometheus-config
+  namespace: devsecops-a25-observability
+---
+apiVersion: v1
+data:
+  app.py: "import os\r\nimport threading\r\nimport time\r\nfrom http.server import
+    BaseHTTPRequestHandler, ThreadingHTTPServer\r\n\r\nSTART_TIME = time.time()\r\nBUCKETS
+    = (0.05, 0.1, 0.25, 0.5, 1.0, 2.5)\r\n\r\n\r\nclass MetricsRegistry:\r\n    def
+    __init__(self):\r\n        self.lock = threading.Lock()\r\n        self.requests
+    = {}\r\n        self.histogram = {bucket: 0 for bucket in BUCKETS}\r\n        self.count
+    = 0\r\n        self.total_duration = 0.0\r\n\r\n    def record(self, path, status,
+    duration):\r\n        path = path if path in (\"/healthz\", \"/readyz\", \"/version\",
+    \"/work\") else \"/other\"\r\n        with self.lock:\r\n            key = (path,
+    str(status))\r\n            self.requests[key] = self.requests.get(key, 0) + 1\r\n
+    \           self.count += 1\r\n            self.total_duration += duration\r\n
+    \           for bucket in BUCKETS:\r\n                if duration <= bucket:\r\n
+    \                   self.histogram[bucket] += 1\r\n\r\n    def render(self):\r\n
+    \       with self.lock:\r\n            lines = [\r\n                \"# HELP a25_http_requests_total
+    Total HTTP requests.\",\r\n                \"# TYPE a25_http_requests_total counter\",\r\n
+    \           ]\r\n            for (path, status), count in sorted(self.requests.items()):\r\n
+    \               lines.append(f'a25_http_requests_total{{path=\"{path}\",status=\"{status}\"}}
+    {count}')\r\n\r\n            lines.extend(\r\n                [\r\n                    \"#
+    HELP a25_http_request_duration_seconds HTTP request duration.\",\r\n                    \"#
+    TYPE a25_http_request_duration_seconds histogram\",\r\n                ]\r\n            )\r\n
+    \           for bucket in BUCKETS:\r\n                lines.append(\r\n                    f'a25_http_request_duration_seconds_bucket{{le=\"{bucket}\"}}
+    '\r\n                    f\"{self.histogram[bucket]}\"\r\n                )\r\n
+    \           lines.extend(\r\n                [\r\n                    f'a25_http_request_duration_seconds_bucket{{le=\"+Inf\"}}
+    {self.count}',\r\n                    f\"a25_http_request_duration_seconds_sum
+    {self.total_duration:.6f}\",\r\n                    f\"a25_http_request_duration_seconds_count
+    {self.count}\",\r\n                    \"# HELP a25_service_ready Application
+    readiness state.\",\r\n                    \"# TYPE a25_service_ready gauge\",\r\n
+    \                   f\"a25_service_ready {0 if os.getenv('A25_FAIL_MODE') == 'unready'
+    else 1}\",\r\n                    \"# HELP a25_process_uptime_seconds Application
+    uptime.\",\r\n                    \"# TYPE a25_process_uptime_seconds gauge\",\r\n
+    \                   f\"a25_process_uptime_seconds {time.time() - START_TIME:.3f}\",\r\n
+    \               ]\r\n            )\r\n            return \"\\n\".join(lines) +
+    \"\\n\"\r\n\r\n\r\nMETRICS = MetricsRegistry()\r\n\r\n\r\nclass Handler(BaseHTTPRequestHandler):\r\n
+    \   server_version = \"A25-Workload\"\r\n\r\n    def respond(self, status, payload,
+    content_type=\"application/json\"):\r\n        import json\r\n\r\n        body
+    = payload if isinstance(payload, bytes) else json.dumps(payload).encode()\r\n
+    \       self.send_response(status)\r\n        self.send_header(\"Content-Type\",
+    content_type)\r\n        self.send_header(\"Content-Length\", str(len(body)))\r\n
+    \       self.end_headers()\r\n        self.wfile.write(body)\r\n\r\n    def do_GET(self):\r\n
+    \       if self.path == \"/metrics\":\r\n            self.respond(200, METRICS.render().encode(),
+    \"text/plain; version=0.0.4\")\r\n            return\r\n\r\n        started =
+    time.perf_counter()\r\n        mode = os.getenv(\"A25_FAIL_MODE\", \"none\")\r\n\r\n
+    \       if self.path == \"/work\":\r\n            latency_ms = int(os.getenv(\"A25_LATENCY_MS\",
+    \"0\"))\r\n            if latency_ms > 0:\r\n                time.sleep(min(latency_ms,
+    5000) / 1000)\r\n\r\n        if self.path == \"/healthz\":\r\n            status,
+    payload = 200, {\"status\": \"healthy\"}\r\n        elif self.path == \"/readyz\":\r\n
+    \           status = 503 if mode == \"unready\" else 200\r\n            payload
+    = {\"status\": \"not-ready\" if status == 503 else \"ready\"}\r\n        elif
+    self.path == \"/version\":\r\n            status, payload = (\r\n                200,\r\n
+    \               {\r\n                    \"application\": \"a25-observability-workload\",\r\n
+    \                   \"version\": \"1.0.0\",\r\n                    \"fail_mode\":
+    mode,\r\n                },\r\n            )\r\n        elif self.path == \"/work\":\r\n
+    \           status = 503 if mode == \"degraded\" else 200\r\n            payload
+    = {\"status\": \"degraded\" if status == 503 else \"success\"}\r\n        else:\r\n
+    \           status, payload = 404, {\"error\": \"not-found\"}\r\n\r\n        self.respond(status,
+    payload)\r\n        METRICS.record(self.path, status, time.perf_counter() - started)\r\n\r\n
+    \   def log_message(self, fmt, *args):\r\n        print(\"a25-http:\", fmt % args,
+    flush=True)\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    ThreadingHTTPServer((\"0.0.0.0\",
+    8080), Handler).serve_forever()\r\n"
+kind: ConfigMap
+metadata:
+  name: a25-workload-app
+  namespace: devsecops-a25-observability
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a25-grafana
+  namespace: devsecops-a25-observability
+spec:
+  ports:
+  - name: http
+    port: 3000
+    targetPort: http
+  selector:
+    app: a25-grafana
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a25-kube-state-metrics
+  namespace: devsecops-a25-observability
+spec:
+  ports:
+  - name: metrics
+    port: 8080
+    targetPort: metrics
+  selector:
+    app: a25-kube-state-metrics
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a25-prometheus
+  namespace: devsecops-a25-observability
+spec:
+  ports:
+  - name: http
+    port: 9090
+    targetPort: http
+  selector:
+    app: a25-prometheus
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a25-workload
+  namespace: devsecops-a25-observability
+spec:
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+  selector:
+    app: a25-workload
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a25-workload-metrics
+  namespace: devsecops-a25-observability
+spec:
+  ports:
+  - name: metrics
+    port: 8080
+    targetPort: http
+  publishNotReadyAddresses: true
+  selector:
+    app: a25-workload
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a25-grafana
+  namespace: devsecops-a25-observability
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: a25-grafana
+  template:
+    metadata:
+      labels:
+        app: a25-grafana
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: GF_SECURITY_ADMIN_USER
+          value: admin
+        - name: GF_SECURITY_ADMIN_PASSWORD__FILE
+          value: /etc/grafana-secrets/admin-password
+        - name: GF_USERS_ALLOW_SIGN_UP
+          value: "false"
+        image: grafana/grafana:11.6.0
+        imagePullPolicy: IfNotPresent
+        name: grafana
+        ports:
+        - containerPort: 3000
+          name: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 384Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/grafana/provisioning/datasources
+          name: datasources
+          readOnly: true
+        - mountPath: /etc/grafana/provisioning/dashboards
+          name: dashboard-provider
+          readOnly: true
+        - mountPath: /var/lib/grafana/dashboards
+          name: dashboards
+          readOnly: true
+        - mountPath: /var/lib/grafana
+          name: data
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /etc/grafana-secrets
+          name: credentials
+          readOnly: true
+      securityContext:
+        fsGroup: 472
+        runAsGroup: 472
+        runAsNonRoot: true
+        runAsUser: 472
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - configMap:
+          name: a25-grafana-datasources
+        name: datasources
+      - configMap:
+          name: a25-grafana-dashboard-provider
+        name: dashboard-provider
+      - configMap:
+          name: a25-grafana-dashboard
+        name: dashboards
+      - emptyDir: {}
+        name: data
+      - emptyDir: {}
+        name: tmp
+      - name: credentials
+        secret:
+          secretName: a25-grafana-credentials
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a25-kube-state-metrics
+  namespace: devsecops-a25-observability
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: a25-kube-state-metrics
+  template:
+    metadata:
+      labels:
+        app: a25-kube-state-metrics
+    spec:
+      automountServiceAccountToken: true
+      containers:
+      - args:
+        - --port=8080
+        - --resources=pods,deployments,nodes,namespaces
+        image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.15.0
+        imagePullPolicy: IfNotPresent
+        name: kube-state-metrics
+        ports:
+        - containerPort: 8080
+          name: metrics
+        resources:
+          limits:
+            cpu: 250m
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: a25-kube-state-metrics
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a25-prometheus
+  namespace: devsecops-a25-observability
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: a25-prometheus
+  template:
+    metadata:
+      labels:
+        app: a25-prometheus
+    spec:
+      automountServiceAccountToken: true
+      containers:
+      - args:
+        - --config.file=/etc/prometheus/prometheus.yml
+        - --storage.tsdb.path=/prometheus
+        - --storage.tsdb.retention.time=24h
+        - --web.enable-lifecycle
+        image: prom/prometheus:v3.5.0
+        imagePullPolicy: IfNotPresent
+        name: prometheus
+        ports:
+        - containerPort: 9090
+          name: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/prometheus
+          name: config
+          readOnly: true
+        - mountPath: /prometheus
+          name: data
+        - mountPath: /tmp
+          name: tmp
+      securityContext:
+        fsGroup: 65534
+        runAsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: a25-prometheus
+      volumes:
+      - configMap:
+          name: a25-prometheus-config
+        name: config
+      - emptyDir: {}
+        name: data
+      - emptyDir: {}
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: a25-workload
+  name: a25-workload
+  namespace: devsecops-a25-observability
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: a25-workload
+  template:
+    metadata:
+      labels:
+        app: a25-workload
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - python
+        - /opt/a25/app.py
+        env:
+        - name: A25_FAIL_MODE
+          value: none
+        - name: A25_LATENCY_MS
+          value: "0"
+        image: career-projects/devsecops:a13-alpine-hardened
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 10
+        name: workload
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 300m
+            memory: 96Mi
+          requests:
+            cpu: 50m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /opt/a25
+          name: app
+          readOnly: true
+      securityContext:
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - configMap:
+          defaultMode: 292
+          name: a25-workload-app
+        name: app

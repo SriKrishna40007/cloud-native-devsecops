@@ -1,0 +1,6 @@
+apiVersion: v2
+name: a24-gitops-workload
+description: Secure, reproducible workload for Project A milestone A24
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
