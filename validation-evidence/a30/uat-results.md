@@ -6,4 +6,4 @@ Both policy reports were saved and their SHA-256 checksums verified.
 Latest local validation: 415 tests passed, 84 percent branch coverage, Ruff and compile checks passed.
 A29 local workload and Prometheus checks passed.
 Operator-executed evidence only; independent third-party sign-off is not recorded.
-Hosted GitHub Actions remains pending. This record does not grant release approval.
+At the time this UAT record was created, hosted CI was pending. Subsequent A27 hosted GitHub Actions run 47130081416 passed; see validation-evidence/a27/hosted-ci-acceptance-20261203.md. This UAT record does not grant release approval.
